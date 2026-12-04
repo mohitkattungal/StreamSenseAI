@@ -1,0 +1,62 @@
+# P0 core (pinned). Heavy deps are added phase by phase, see comments below.
+# NOTE: versions were chosen from knowledge, not verified against PyPI in the build sandbox (offline).
+# Run `pip install -r requirements.txt` locally; if a pin fails, bump to the nearest release and commit.
+pydantic==2.9.2
+pydantic-settings==2.5.2
+PyYAML==6.0.2
+numpy==1.26.4
+python-dotenv==1.0.1
+
+# --- dev / quality ---
+pytest==8.3.3
+pytest-cov==5.0.0
+ruff==0.6.9
+mypy==1.11.2
+types-PyYAML==6.0.12.20240917
+pre-commit==3.8.0
+
+# --- P1 video/io ---
+opencv-python-headless==4.10.0.84
+scenedetect==0.6.4
+# --- P2 vision ---
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.3.40
+onnx==1.17.0
+onnxruntime==1.20.1
+roboflow==1.1.49
+pandas==2.2.3
+pyarrow==18.1.0
+lapx==0.5.11
+# --- P3 audio ---
+torchaudio==2.5.1
+librosa==0.10.2.post1
+soundfile==0.12.1
+pyloudnorm==0.1.1
+demucs==4.0.1
+noisereduce==3.0.3
+torchmetrics==1.6.0
+scipy==1.17.1
+# --- P4 speech ---
+faster-whisper==1.1.0
+edge-tts==7.4.2
+jiwer==3.0.5
+deep-translator==1.11.4
+datasets==3.1.0
+# --- P5 vlm ---
+google-genai==1.5.0
+groq==0.18.0
+tenacity==9.0.0
+# --- P6 search ---
+open_clip_torch==2.29.0
+sentence-transformers==3.3.1
+qdrant-client==1.12.1
+faiss-cpu==1.9.0.post1
+# --- P8 api/ui ---
+fastapi==0.165.1
+uvicorn==0.55.0
+sqlalchemy==2.1.9
+slowapi==0.1.10
+streamlit==1.68.0
+python-multipart==0.0.34
+httpx==0.29.0

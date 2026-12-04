@@ -1,0 +1,39 @@
+paths: {data_dir: data, output_dir: outputs, cache_dir: .cache}
+video:
+  target_fps: 25
+  proxy_height: 480             # low-res proxy for fast analysis
+  shot_detector: content        # content | adaptive | histogram
+  shot_threshold: 27.0
+  min_shot_len_s: 1.0
+  vertical_aspect: [9, 16]
+audio:
+  sample_rate: 16000            # analysis
+  broadcast_sample_rate: 48000
+  target_lufs: -23.0            # EBU R128 broadcast target
+  separation_model: htdemucs
+  enhance_backend: noisereduce  # noisereduce | deepfilternet
+vision:
+  detector_weights: yolov8n.pt
+  finetuned_weights: models/yolo_finetuned.pt
+  tracker: bytetrack.yaml
+  conf: 0.35
+  iou: 0.5
+  frame_stride: 3               # process every Nth frame
+speech:
+  asr_model: small              # tiny|base|small|medium
+  asr_compute_type: int8
+  languages: [en, hi, mr]
+  tts_voices: {hi: hi-IN-SwaraNeural, mr: mr-IN-AarohiNeural, en: en-IN-NeerjaNeural}
+  diarization_backend: pyannote # pyannote | speechbrain | energy_fallback
+vlm:
+  providers: [gemini, groq]
+  keyframes_per_shot: 1
+  max_shots_per_call: 8
+  temperature: 0.2
+search:
+  backend: qdrant               # qdrant | faiss
+  frame_model: ViT-B-32
+  top_k: 10
+highlights:
+  weights: {motion: 0.25, audio_energy: 0.25, object_activity: 0.2, speech_excitement: 0.15, vlm_score: 0.15}
+  target_duration_s: 45

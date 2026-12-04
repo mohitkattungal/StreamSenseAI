@@ -1,0 +1,7 @@
+video_id,shot_id,start_s,end_s,keyframe_path,transcript_snippet,gt_setting,gt_event,gt_mood,gt_genres,gt_advisory
+sample_01,0,0.0,4.0,data/samples/shot_0000.jpg,"Welcome to the live stadium broadcast!",stadium,celebration,exciting,sports,none
+sample_01,1,4.0,8.5,data/samples/shot_0001.jpg,"What a delivery, clean bowled!",stadium,wicket,exciting,sports,none
+sample_01,2,8.5,14.0,data/samples/shot_0002.jpg,"Join our studio panel for the post-match interview.",studio,interview,informative,sports|talk_show,none
+sample_02,0,0.0,5.0,data/samples/shot_0003.jpg,"",indoor,none,calm,drama,none
+sample_02,1,5.0,10.0,data/samples/shot_0004.jpg,"",outdoor,chase,tense,action,none
+sample_02,2,10.0,15.0,data/samples/shot_0005.jpg,"",outdoor,goal,celebratory,sports,none

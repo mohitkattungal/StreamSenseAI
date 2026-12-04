@@ -1,0 +1,11 @@
+# Filled in and used in Phase P2. Seed fixed for reproducibility.
+base_weights: yolov8n.pt
+data_yaml: data/processed/yolo_domain/data.yaml
+epochs: 50
+patience: 10          # early stopping
+imgsz: 640
+batch: 16
+seed: 42
+device: auto
+augment: {hsv_h: 0.015, hsv_s: 0.7, hsv_v: 0.4, degrees: 0.0, translate: 0.1, scale: 0.5, fliplr: 0.5, mosaic: 1.0}
+export: {onnx: true, opset: 12}

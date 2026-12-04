@@ -1,0 +1,4 @@
+# Add a language by adding one entry. Codes follow Whisper (ISO 639-1).
+en: {name: English,  whisper: en, tts_voice: en-IN-NeerjaNeural, ffmpeg_lang: eng, script: Latin}
+hi: {name: Hindi,    whisper: hi, tts_voice: hi-IN-SwaraNeural,  ffmpeg_lang: hin, script: Devanagari}
+mr: {name: Marathi,  whisper: mr, tts_voice: mr-IN-AarohiNeural, ffmpeg_lang: mar, script: Devanagari}

@@ -1,0 +1,47 @@
+# Controlled vocabulary for StreamSense AI OTT metadata tagging (Module 6).
+genres:
+  - sports
+  - news
+  - documentary
+  - drama
+  - comedy
+  - action
+  - music_performance
+  - talk_show
+  - highlight_reel
+  - educational
+
+moods:
+  - exciting
+  - celebratory
+  - tense
+  - informative
+  - calm
+  - humorous
+  - dramatic
+  - neutral
+
+themes:
+  - teamwork
+  - competition
+  - live_broadcast
+  - interview
+  - celebration
+  - analysis
+  - behind_the_scenes
+  - travel
+  - technology
+  - culture
+
+content_advisories:
+  - none
+  - mild_language
+  - violence
+  - nudity
+  - flashing_lights
+  - substance_use
+
+languages:
+  - en
+  - hi
+  - mr

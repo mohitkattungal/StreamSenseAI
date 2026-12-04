@@ -1,0 +1,5407 @@
+{
+  "video": "data\\interim\\tracking_eval.mp4",
+  "fps": 25,
+  "num_frames": 150,
+  "tracks": [
+    {
+      "frame": 0,
+      "t": 0.0,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        30,
+        90,
+        180,
+        142
+      ]
+    },
+    {
+      "frame": 0,
+      "t": 0.0,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        520,
+        114,
+        608,
+        158
+      ]
+    },
+    {
+      "frame": 0,
+      "t": 0.0,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        48,
+        230,
+        130,
+        262
+      ]
+    },
+    {
+      "frame": 1,
+      "t": 0.04,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        32,
+        90,
+        182,
+        142
+      ]
+    },
+    {
+      "frame": 1,
+      "t": 0.04,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        516,
+        113,
+        604,
+        157
+      ]
+    },
+    {
+      "frame": 1,
+      "t": 0.04,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        48,
+        232,
+        130,
+        264
+      ]
+    },
+    {
+      "frame": 2,
+      "t": 0.08,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        35,
+        91,
+        185,
+        143
+      ]
+    },
+    {
+      "frame": 2,
+      "t": 0.08,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        513,
+        113,
+        601,
+        157
+      ]
+    },
+    {
+      "frame": 2,
+      "t": 0.08,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        49,
+        234,
+        131,
+        266
+      ]
+    },
+    {
+      "frame": 3,
+      "t": 0.12,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        38,
+        92,
+        188,
+        144
+      ]
+    },
+    {
+      "frame": 3,
+      "t": 0.12,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        510,
+        113,
+        598,
+        157
+      ]
+    },
+    {
+      "frame": 3,
+      "t": 0.12,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        50,
+        236,
+        132,
+        268
+      ]
+    },
+    {
+      "frame": 4,
+      "t": 0.16,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        41,
+        93,
+        191,
+        145
+      ]
+    },
+    {
+      "frame": 4,
+      "t": 0.16,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        507,
+        113,
+        595,
+        157
+      ]
+    },
+    {
+      "frame": 4,
+      "t": 0.16,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        51,
+        238,
+        133,
+        270
+      ]
+    },
+    {
+      "frame": 5,
+      "t": 0.2,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        44,
+        93,
+        194,
+        145
+      ]
+    },
+    {
+      "frame": 5,
+      "t": 0.2,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        504,
+        113,
+        592,
+        157
+      ]
+    },
+    {
+      "frame": 5,
+      "t": 0.2,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        52,
+        240,
+        134,
+        272
+      ]
+    },
+    {
+      "frame": 6,
+      "t": 0.24,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        47,
+        94,
+        197,
+        146
+      ]
+    },
+    {
+      "frame": 6,
+      "t": 0.24,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        501,
+        113,
+        589,
+        157
+      ]
+    },
+    {
+      "frame": 6,
+      "t": 0.24,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        53,
+        242,
+        135,
+        274
+      ]
+    },
+    {
+      "frame": 7,
+      "t": 0.28,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        50,
+        95,
+        200,
+        147
+      ]
+    },
+    {
+      "frame": 7,
+      "t": 0.28,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        497,
+        113,
+        585,
+        157
+      ]
+    },
+    {
+      "frame": 7,
+      "t": 0.28,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        53,
+        244,
+        135,
+        276
+      ]
+    },
+    {
+      "frame": 8,
+      "t": 0.32,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        53,
+        95,
+        203,
+        147
+      ]
+    },
+    {
+      "frame": 8,
+      "t": 0.32,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        494,
+        113,
+        582,
+        157
+      ]
+    },
+    {
+      "frame": 8,
+      "t": 0.32,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        54,
+        246,
+        136,
+        278
+      ]
+    },
+    {
+      "frame": 9,
+      "t": 0.36,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        55,
+        96,
+        205,
+        148
+      ]
+    },
+    {
+      "frame": 9,
+      "t": 0.36,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        491,
+        112,
+        579,
+        156
+      ]
+    },
+    {
+      "frame": 9,
+      "t": 0.36,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        55,
+        248,
+        137,
+        280
+      ]
+    },
+    {
+      "frame": 10,
+      "t": 0.4,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        58,
+        97,
+        208,
+        149
+      ]
+    },
+    {
+      "frame": 10,
+      "t": 0.4,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        488,
+        112,
+        576,
+        156
+      ]
+    },
+    {
+      "frame": 10,
+      "t": 0.4,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        56,
+        250,
+        138,
+        282
+      ]
+    },
+    {
+      "frame": 11,
+      "t": 0.44,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        61,
+        98,
+        211,
+        150
+      ]
+    },
+    {
+      "frame": 11,
+      "t": 0.44,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        485,
+        112,
+        573,
+        156
+      ]
+    },
+    {
+      "frame": 11,
+      "t": 0.44,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        57,
+        252,
+        139,
+        284
+      ]
+    },
+    {
+      "frame": 12,
+      "t": 0.48,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        64,
+        98,
+        214,
+        150
+      ]
+    },
+    {
+      "frame": 12,
+      "t": 0.48,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        482,
+        111,
+        570,
+        155
+      ]
+    },
+    {
+      "frame": 12,
+      "t": 0.48,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        58,
+        254,
+        140,
+        286
+      ]
+    },
+    {
+      "frame": 13,
+      "t": 0.52,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        67,
+        99,
+        217,
+        151
+      ]
+    },
+    {
+      "frame": 13,
+      "t": 0.52,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        478,
+        111,
+        566,
+        155
+      ]
+    },
+    {
+      "frame": 13,
+      "t": 0.52,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        58,
+        255,
+        140,
+        287
+      ]
+    },
+    {
+      "frame": 14,
+      "t": 0.56,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        70,
+        100,
+        220,
+        152
+      ]
+    },
+    {
+      "frame": 14,
+      "t": 0.56,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        475,
+        111,
+        563,
+        155
+      ]
+    },
+    {
+      "frame": 14,
+      "t": 0.56,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        59,
+        257,
+        141,
+        289
+      ]
+    },
+    {
+      "frame": 15,
+      "t": 0.6,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        73,
+        100,
+        223,
+        152
+      ]
+    },
+    {
+      "frame": 15,
+      "t": 0.6,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        472,
+        110,
+        560,
+        154
+      ]
+    },
+    {
+      "frame": 15,
+      "t": 0.6,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        60,
+        258,
+        142,
+        290
+      ]
+    },
+    {
+      "frame": 16,
+      "t": 0.64,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        76,
+        101,
+        226,
+        153
+      ]
+    },
+    {
+      "frame": 16,
+      "t": 0.64,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        469,
+        110,
+        557,
+        154
+      ]
+    },
+    {
+      "frame": 16,
+      "t": 0.64,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        61,
+        259,
+        143,
+        291
+      ]
+    },
+    {
+      "frame": 17,
+      "t": 0.68,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        79,
+        101,
+        229,
+        153
+      ]
+    },
+    {
+      "frame": 17,
+      "t": 0.68,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        466,
+        110,
+        554,
+        154
+      ]
+    },
+    {
+      "frame": 17,
+      "t": 0.68,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        62,
+        260,
+        144,
+        292
+      ]
+    },
+    {
+      "frame": 18,
+      "t": 0.72,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        81,
+        102,
+        231,
+        154
+      ]
+    },
+    {
+      "frame": 18,
+      "t": 0.72,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        463,
+        109,
+        551,
+        153
+      ]
+    },
+    {
+      "frame": 18,
+      "t": 0.72,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        62,
+        261,
+        144,
+        293
+      ]
+    },
+    {
+      "frame": 19,
+      "t": 0.76,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        84,
+        102,
+        234,
+        154
+      ]
+    },
+    {
+      "frame": 19,
+      "t": 0.76,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        460,
+        109,
+        548,
+        153
+      ]
+    },
+    {
+      "frame": 19,
+      "t": 0.76,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        63,
+        262,
+        145,
+        294
+      ]
+    },
+    {
+      "frame": 20,
+      "t": 0.8,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        87,
+        103,
+        237,
+        155
+      ]
+    },
+    {
+      "frame": 20,
+      "t": 0.8,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        456,
+        108,
+        544,
+        152
+      ]
+    },
+    {
+      "frame": 20,
+      "t": 0.8,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        64,
+        263,
+        146,
+        295
+      ]
+    },
+    {
+      "frame": 21,
+      "t": 0.84,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        90,
+        103,
+        240,
+        155
+      ]
+    },
+    {
+      "frame": 21,
+      "t": 0.84,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        453,
+        108,
+        541,
+        152
+      ]
+    },
+    {
+      "frame": 21,
+      "t": 0.84,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        65,
+        263,
+        147,
+        295
+      ]
+    },
+    {
+      "frame": 22,
+      "t": 0.88,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        93,
+        104,
+        243,
+        156
+      ]
+    },
+    {
+      "frame": 22,
+      "t": 0.88,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        450,
+        107,
+        538,
+        151
+      ]
+    },
+    {
+      "frame": 22,
+      "t": 0.88,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        65,
+        264,
+        147,
+        296
+      ]
+    },
+    {
+      "frame": 23,
+      "t": 0.92,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        96,
+        104,
+        246,
+        156
+      ]
+    },
+    {
+      "frame": 23,
+      "t": 0.92,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        447,
+        107,
+        535,
+        151
+      ]
+    },
+    {
+      "frame": 23,
+      "t": 0.92,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        66,
+        264,
+        148,
+        296
+      ]
+    },
+    {
+      "frame": 24,
+      "t": 0.96,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        99,
+        105,
+        249,
+        157
+      ]
+    },
+    {
+      "frame": 24,
+      "t": 0.96,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        444,
+        106,
+        532,
+        150
+      ]
+    },
+    {
+      "frame": 24,
+      "t": 0.96,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        67,
+        264,
+        149,
+        296
+      ]
+    },
+    {
+      "frame": 25,
+      "t": 1.0,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        102,
+        105,
+        252,
+        157
+      ]
+    },
+    {
+      "frame": 25,
+      "t": 1.0,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        441,
+        105,
+        529,
+        149
+      ]
+    },
+    {
+      "frame": 25,
+      "t": 1.0,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        68,
+        264,
+        150,
+        296
+      ]
+    },
+    {
+      "frame": 26,
+      "t": 1.04,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        105,
+        106,
+        255,
+        158
+      ]
+    },
+    {
+      "frame": 26,
+      "t": 1.04,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        437,
+        105,
+        525,
+        149
+      ]
+    },
+    {
+      "frame": 26,
+      "t": 1.04,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        68,
+        264,
+        150,
+        296
+      ]
+    },
+    {
+      "frame": 27,
+      "t": 1.08,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        107,
+        106,
+        257,
+        158
+      ]
+    },
+    {
+      "frame": 27,
+      "t": 1.08,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        434,
+        104,
+        522,
+        148
+      ]
+    },
+    {
+      "frame": 27,
+      "t": 1.08,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        69,
+        264,
+        151,
+        296
+      ]
+    },
+    {
+      "frame": 28,
+      "t": 1.12,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        110,
+        106,
+        260,
+        158
+      ]
+    },
+    {
+      "frame": 28,
+      "t": 1.12,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        431,
+        104,
+        519,
+        148
+      ]
+    },
+    {
+      "frame": 28,
+      "t": 1.12,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        70,
+        264,
+        152,
+        296
+      ]
+    },
+    {
+      "frame": 29,
+      "t": 1.16,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        113,
+        106,
+        263,
+        158
+      ]
+    },
+    {
+      "frame": 29,
+      "t": 1.16,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        428,
+        103,
+        516,
+        147
+      ]
+    },
+    {
+      "frame": 29,
+      "t": 1.16,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        70,
+        263,
+        152,
+        295
+      ]
+    },
+    {
+      "frame": 30,
+      "t": 1.2,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        116,
+        107,
+        266,
+        159
+      ]
+    },
+    {
+      "frame": 30,
+      "t": 1.2,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        425,
+        102,
+        513,
+        146
+      ]
+    },
+    {
+      "frame": 30,
+      "t": 1.2,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        71,
+        263,
+        153,
+        295
+      ]
+    },
+    {
+      "frame": 31,
+      "t": 1.24,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        119,
+        107,
+        269,
+        159
+      ]
+    },
+    {
+      "frame": 31,
+      "t": 1.24,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        422,
+        102,
+        510,
+        146
+      ]
+    },
+    {
+      "frame": 31,
+      "t": 1.24,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        72,
+        262,
+        154,
+        294
+      ]
+    },
+    {
+      "frame": 32,
+      "t": 1.28,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        122,
+        107,
+        272,
+        159
+      ]
+    },
+    {
+      "frame": 32,
+      "t": 1.28,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        419,
+        101,
+        507,
+        145
+      ]
+    },
+    {
+      "frame": 32,
+      "t": 1.28,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        72,
+        261,
+        154,
+        293
+      ]
+    },
+    {
+      "frame": 33,
+      "t": 1.32,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        125,
+        107,
+        275,
+        159
+      ]
+    },
+    {
+      "frame": 33,
+      "t": 1.32,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        415,
+        100,
+        503,
+        144
+      ]
+    },
+    {
+      "frame": 33,
+      "t": 1.32,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        73,
+        260,
+        155,
+        292
+      ]
+    },
+    {
+      "frame": 34,
+      "t": 1.36,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        128,
+        107,
+        278,
+        159
+      ]
+    },
+    {
+      "frame": 34,
+      "t": 1.36,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        412,
+        100,
+        500,
+        144
+      ]
+    },
+    {
+      "frame": 34,
+      "t": 1.36,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        74,
+        259,
+        156,
+        291
+      ]
+    },
+    {
+      "frame": 35,
+      "t": 1.4,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        131,
+        107,
+        281,
+        159
+      ]
+    },
+    {
+      "frame": 35,
+      "t": 1.4,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        409,
+        99,
+        497,
+        143
+      ]
+    },
+    {
+      "frame": 35,
+      "t": 1.4,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        74,
+        258,
+        156,
+        290
+      ]
+    },
+    {
+      "frame": 36,
+      "t": 1.44,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        133,
+        107,
+        283,
+        159
+      ]
+    },
+    {
+      "frame": 36,
+      "t": 1.44,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        406,
+        98,
+        494,
+        142
+      ]
+    },
+    {
+      "frame": 36,
+      "t": 1.44,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        75,
+        256,
+        157,
+        288
+      ]
+    },
+    {
+      "frame": 37,
+      "t": 1.48,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        136,
+        107,
+        286,
+        159
+      ]
+    },
+    {
+      "frame": 37,
+      "t": 1.48,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        403,
+        98,
+        491,
+        142
+      ]
+    },
+    {
+      "frame": 37,
+      "t": 1.48,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        76,
+        255,
+        158,
+        287
+      ]
+    },
+    {
+      "frame": 38,
+      "t": 1.52,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        139,
+        107,
+        289,
+        159
+      ]
+    },
+    {
+      "frame": 38,
+      "t": 1.52,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        400,
+        98,
+        488,
+        142
+      ]
+    },
+    {
+      "frame": 38,
+      "t": 1.52,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        76,
+        253,
+        158,
+        285
+      ]
+    },
+    {
+      "frame": 39,
+      "t": 1.56,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        142,
+        107,
+        292,
+        159
+      ]
+    },
+    {
+      "frame": 39,
+      "t": 1.56,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        396,
+        97,
+        484,
+        141
+      ]
+    },
+    {
+      "frame": 39,
+      "t": 1.56,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        77,
+        251,
+        159,
+        283
+      ]
+    },
+    {
+      "frame": 40,
+      "t": 1.6,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        145,
+        107,
+        295,
+        159
+      ]
+    },
+    {
+      "frame": 40,
+      "t": 1.6,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        393,
+        97,
+        481,
+        141
+      ]
+    },
+    {
+      "frame": 40,
+      "t": 1.6,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        77,
+        250,
+        159,
+        282
+      ]
+    },
+    {
+      "frame": 41,
+      "t": 1.64,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        148,
+        107,
+        298,
+        159
+      ]
+    },
+    {
+      "frame": 41,
+      "t": 1.64,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        390,
+        96,
+        478,
+        140
+      ]
+    },
+    {
+      "frame": 41,
+      "t": 1.64,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        78,
+        248,
+        160,
+        280
+      ]
+    },
+    {
+      "frame": 42,
+      "t": 1.68,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        151,
+        107,
+        301,
+        159
+      ]
+    },
+    {
+      "frame": 42,
+      "t": 1.68,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        387,
+        95,
+        475,
+        139
+      ]
+    },
+    {
+      "frame": 42,
+      "t": 1.68,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        78,
+        246,
+        160,
+        278
+      ]
+    },
+    {
+      "frame": 43,
+      "t": 1.72,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        154,
+        107,
+        304,
+        159
+      ]
+    },
+    {
+      "frame": 43,
+      "t": 1.72,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        384,
+        95,
+        472,
+        139
+      ]
+    },
+    {
+      "frame": 43,
+      "t": 1.72,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        79,
+        244,
+        161,
+        276
+      ]
+    },
+    {
+      "frame": 44,
+      "t": 1.76,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        156,
+        107,
+        306,
+        159
+      ]
+    },
+    {
+      "frame": 44,
+      "t": 1.76,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        381,
+        94,
+        469,
+        138
+      ]
+    },
+    {
+      "frame": 44,
+      "t": 1.76,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        80,
+        242,
+        162,
+        274
+      ]
+    },
+    {
+      "frame": 45,
+      "t": 1.8,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        159,
+        107,
+        309,
+        159
+      ]
+    },
+    {
+      "frame": 45,
+      "t": 1.8,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        378,
+        93,
+        466,
+        137
+      ]
+    },
+    {
+      "frame": 45,
+      "t": 1.8,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        80,
+        240,
+        162,
+        272
+      ]
+    },
+    {
+      "frame": 46,
+      "t": 1.84,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        162,
+        106,
+        312,
+        158
+      ]
+    },
+    {
+      "frame": 46,
+      "t": 1.84,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        374,
+        93,
+        462,
+        137
+      ]
+    },
+    {
+      "frame": 46,
+      "t": 1.84,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        80,
+        238,
+        162,
+        270
+      ]
+    },
+    {
+      "frame": 47,
+      "t": 1.88,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        165,
+        106,
+        315,
+        158
+      ]
+    },
+    {
+      "frame": 47,
+      "t": 1.88,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        371,
+        92,
+        459,
+        136
+      ]
+    },
+    {
+      "frame": 47,
+      "t": 1.88,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        81,
+        235,
+        163,
+        267
+      ]
+    },
+    {
+      "frame": 48,
+      "t": 1.92,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        168,
+        106,
+        318,
+        158
+      ]
+    },
+    {
+      "frame": 48,
+      "t": 1.92,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        368,
+        91,
+        456,
+        135
+      ]
+    },
+    {
+      "frame": 48,
+      "t": 1.92,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        81,
+        233,
+        163,
+        265
+      ]
+    },
+    {
+      "frame": 49,
+      "t": 1.96,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        171,
+        105,
+        321,
+        157
+      ]
+    },
+    {
+      "frame": 49,
+      "t": 1.96,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        365,
+        91,
+        453,
+        135
+      ]
+    },
+    {
+      "frame": 49,
+      "t": 1.96,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        82,
+        231,
+        164,
+        263
+      ]
+    },
+    {
+      "frame": 50,
+      "t": 2.0,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        174,
+        105,
+        324,
+        157
+      ]
+    },
+    {
+      "frame": 50,
+      "t": 2.0,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        362,
+        90,
+        450,
+        134
+      ]
+    },
+    {
+      "frame": 50,
+      "t": 2.0,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        82,
+        230,
+        164,
+        262
+      ]
+    },
+    {
+      "frame": 51,
+      "t": 2.04,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        177,
+        105,
+        327,
+        157
+      ]
+    },
+    {
+      "frame": 51,
+      "t": 2.04,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        359,
+        90,
+        447,
+        134
+      ]
+    },
+    {
+      "frame": 51,
+      "t": 2.04,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        83,
+        228,
+        165,
+        260
+      ]
+    },
+    {
+      "frame": 52,
+      "t": 2.08,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        180,
+        104,
+        330,
+        156
+      ]
+    },
+    {
+      "frame": 52,
+      "t": 2.08,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        355,
+        89,
+        443,
+        133
+      ]
+    },
+    {
+      "frame": 52,
+      "t": 2.08,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        83,
+        225,
+        165,
+        257
+      ]
+    },
+    {
+      "frame": 53,
+      "t": 2.12,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        182,
+        104,
+        332,
+        156
+      ]
+    },
+    {
+      "frame": 53,
+      "t": 2.12,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        352,
+        89,
+        440,
+        133
+      ]
+    },
+    {
+      "frame": 53,
+      "t": 2.12,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        83,
+        223,
+        165,
+        255
+      ]
+    },
+    {
+      "frame": 54,
+      "t": 2.16,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        185,
+        103,
+        335,
+        155
+      ]
+    },
+    {
+      "frame": 54,
+      "t": 2.16,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        349,
+        88,
+        437,
+        132
+      ]
+    },
+    {
+      "frame": 54,
+      "t": 2.16,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        84,
+        221,
+        166,
+        253
+      ]
+    },
+    {
+      "frame": 55,
+      "t": 2.2,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        188,
+        103,
+        338,
+        155
+      ]
+    },
+    {
+      "frame": 55,
+      "t": 2.2,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        346,
+        88,
+        434,
+        132
+      ]
+    },
+    {
+      "frame": 55,
+      "t": 2.2,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        84,
+        219,
+        166,
+        251
+      ]
+    },
+    {
+      "frame": 56,
+      "t": 2.24,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        191,
+        102,
+        341,
+        154
+      ]
+    },
+    {
+      "frame": 56,
+      "t": 2.24,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        343,
+        87,
+        431,
+        131
+      ]
+    },
+    {
+      "frame": 56,
+      "t": 2.24,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        84,
+        217,
+        166,
+        249
+      ]
+    },
+    {
+      "frame": 57,
+      "t": 2.28,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        194,
+        102,
+        344,
+        154
+      ]
+    },
+    {
+      "frame": 57,
+      "t": 2.28,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        340,
+        87,
+        428,
+        131
+      ]
+    },
+    {
+      "frame": 57,
+      "t": 2.28,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        85,
+        215,
+        167,
+        247
+      ]
+    },
+    {
+      "frame": 58,
+      "t": 2.32,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        197,
+        101,
+        347,
+        153
+      ]
+    },
+    {
+      "frame": 58,
+      "t": 2.32,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        337,
+        86,
+        425,
+        130
+      ]
+    },
+    {
+      "frame": 58,
+      "t": 2.32,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        85,
+        213,
+        167,
+        245
+      ]
+    },
+    {
+      "frame": 59,
+      "t": 2.36,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        200,
+        100,
+        350,
+        152
+      ]
+    },
+    {
+      "frame": 59,
+      "t": 2.36,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        333,
+        86,
+        421,
+        130
+      ]
+    },
+    {
+      "frame": 59,
+      "t": 2.36,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        85,
+        211,
+        167,
+        243
+      ]
+    },
+    {
+      "frame": 60,
+      "t": 2.4,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        203,
+        100,
+        353,
+        152
+      ]
+    },
+    {
+      "frame": 60,
+      "t": 2.4,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        330,
+        85,
+        418,
+        129
+      ]
+    },
+    {
+      "frame": 60,
+      "t": 2.4,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        209,
+        168,
+        241
+      ]
+    },
+    {
+      "frame": 61,
+      "t": 2.44,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        206,
+        99,
+        356,
+        151
+      ]
+    },
+    {
+      "frame": 61,
+      "t": 2.44,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        327,
+        85,
+        415,
+        129
+      ]
+    },
+    {
+      "frame": 61,
+      "t": 2.44,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        208,
+        168,
+        240
+      ]
+    },
+    {
+      "frame": 62,
+      "t": 2.48,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        208,
+        99,
+        358,
+        151
+      ]
+    },
+    {
+      "frame": 62,
+      "t": 2.48,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        324,
+        85,
+        412,
+        129
+      ]
+    },
+    {
+      "frame": 62,
+      "t": 2.48,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        206,
+        168,
+        238
+      ]
+    },
+    {
+      "frame": 63,
+      "t": 2.52,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        211,
+        98,
+        361,
+        150
+      ]
+    },
+    {
+      "frame": 63,
+      "t": 2.52,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        321,
+        84,
+        409,
+        128
+      ]
+    },
+    {
+      "frame": 63,
+      "t": 2.52,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        204,
+        168,
+        236
+      ]
+    },
+    {
+      "frame": 64,
+      "t": 2.56,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        214,
+        97,
+        364,
+        149
+      ]
+    },
+    {
+      "frame": 64,
+      "t": 2.56,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        318,
+        84,
+        406,
+        128
+      ]
+    },
+    {
+      "frame": 64,
+      "t": 2.56,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        203,
+        169,
+        235
+      ]
+    },
+    {
+      "frame": 65,
+      "t": 2.6,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        217,
+        97,
+        367,
+        149
+      ]
+    },
+    {
+      "frame": 65,
+      "t": 2.6,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        314,
+        84,
+        402,
+        128
+      ]
+    },
+    {
+      "frame": 65,
+      "t": 2.6,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        202,
+        169,
+        234
+      ]
+    },
+    {
+      "frame": 66,
+      "t": 2.64,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        220,
+        96,
+        370,
+        148
+      ]
+    },
+    {
+      "frame": 66,
+      "t": 2.64,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        311,
+        84,
+        399,
+        128
+      ]
+    },
+    {
+      "frame": 66,
+      "t": 2.64,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        200,
+        169,
+        232
+      ]
+    },
+    {
+      "frame": 67,
+      "t": 2.68,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        223,
+        95,
+        373,
+        147
+      ]
+    },
+    {
+      "frame": 67,
+      "t": 2.68,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        308,
+        83,
+        396,
+        127
+      ]
+    },
+    {
+      "frame": 67,
+      "t": 2.68,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        199,
+        169,
+        231
+      ]
+    },
+    {
+      "frame": 68,
+      "t": 2.72,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        226,
+        94,
+        376,
+        146
+      ]
+    },
+    {
+      "frame": 68,
+      "t": 2.72,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        305,
+        83,
+        393,
+        127
+      ]
+    },
+    {
+      "frame": 68,
+      "t": 2.72,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        198,
+        169,
+        230
+      ]
+    },
+    {
+      "frame": 69,
+      "t": 2.76,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        229,
+        94,
+        379,
+        146
+      ]
+    },
+    {
+      "frame": 69,
+      "t": 2.76,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        302,
+        83,
+        390,
+        127
+      ]
+    },
+    {
+      "frame": 69,
+      "t": 2.76,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        198,
+        169,
+        230
+      ]
+    },
+    {
+      "frame": 70,
+      "t": 2.8,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        232,
+        93,
+        382,
+        145
+      ]
+    },
+    {
+      "frame": 70,
+      "t": 2.8,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        299,
+        83,
+        387,
+        127
+      ]
+    },
+    {
+      "frame": 70,
+      "t": 2.8,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        197,
+        169,
+        229
+      ]
+    },
+    {
+      "frame": 71,
+      "t": 2.84,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        234,
+        92,
+        384,
+        144
+      ]
+    },
+    {
+      "frame": 71,
+      "t": 2.84,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        296,
+        83,
+        384,
+        127
+      ]
+    },
+    {
+      "frame": 71,
+      "t": 2.84,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 72,
+      "t": 2.88,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        237,
+        91,
+        387,
+        143
+      ]
+    },
+    {
+      "frame": 72,
+      "t": 2.88,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        292,
+        83,
+        380,
+        127
+      ]
+    },
+    {
+      "frame": 72,
+      "t": 2.88,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 73,
+      "t": 2.92,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        240,
+        91,
+        390,
+        143
+      ]
+    },
+    {
+      "frame": 73,
+      "t": 2.92,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        289,
+        83,
+        377,
+        127
+      ]
+    },
+    {
+      "frame": 73,
+      "t": 2.92,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 74,
+      "t": 2.96,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        243,
+        90,
+        393,
+        142
+      ]
+    },
+    {
+      "frame": 74,
+      "t": 2.96,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        286,
+        83,
+        374,
+        127
+      ]
+    },
+    {
+      "frame": 74,
+      "t": 2.96,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 75,
+      "t": 3.0,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        246,
+        90,
+        396,
+        142
+      ]
+    },
+    {
+      "frame": 75,
+      "t": 3.0,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        283,
+        83,
+        371,
+        127
+      ]
+    },
+    {
+      "frame": 75,
+      "t": 3.0,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 76,
+      "t": 3.04,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        249,
+        89,
+        399,
+        141
+      ]
+    },
+    {
+      "frame": 76,
+      "t": 3.04,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        280,
+        83,
+        368,
+        127
+      ]
+    },
+    {
+      "frame": 76,
+      "t": 3.04,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 77,
+      "t": 3.08,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        252,
+        89,
+        402,
+        141
+      ]
+    },
+    {
+      "frame": 77,
+      "t": 3.08,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        277,
+        83,
+        365,
+        127
+      ]
+    },
+    {
+      "frame": 77,
+      "t": 3.08,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 78,
+      "t": 3.12,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        255,
+        88,
+        405,
+        140
+      ]
+    },
+    {
+      "frame": 78,
+      "t": 3.12,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        273,
+        83,
+        361,
+        127
+      ]
+    },
+    {
+      "frame": 78,
+      "t": 3.12,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        196,
+        169,
+        228
+      ]
+    },
+    {
+      "frame": 79,
+      "t": 3.16,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        257,
+        87,
+        407,
+        139
+      ]
+    },
+    {
+      "frame": 79,
+      "t": 3.16,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        270,
+        83,
+        358,
+        127
+      ]
+    },
+    {
+      "frame": 79,
+      "t": 3.16,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        197,
+        169,
+        229
+      ]
+    },
+    {
+      "frame": 80,
+      "t": 3.2,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        260,
+        86,
+        410,
+        138
+      ]
+    },
+    {
+      "frame": 80,
+      "t": 3.2,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        267,
+        83,
+        355,
+        127
+      ]
+    },
+    {
+      "frame": 80,
+      "t": 3.2,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        198,
+        169,
+        230
+      ]
+    },
+    {
+      "frame": 81,
+      "t": 3.24,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        263,
+        86,
+        413,
+        138
+      ]
+    },
+    {
+      "frame": 81,
+      "t": 3.24,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        264,
+        83,
+        352,
+        127
+      ]
+    },
+    {
+      "frame": 81,
+      "t": 3.24,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        198,
+        169,
+        230
+      ]
+    },
+    {
+      "frame": 82,
+      "t": 3.28,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        266,
+        85,
+        416,
+        137
+      ]
+    },
+    {
+      "frame": 82,
+      "t": 3.28,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        261,
+        83,
+        349,
+        127
+      ]
+    },
+    {
+      "frame": 82,
+      "t": 3.28,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        199,
+        169,
+        231
+      ]
+    },
+    {
+      "frame": 83,
+      "t": 3.32,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        269,
+        84,
+        419,
+        136
+      ]
+    },
+    {
+      "frame": 83,
+      "t": 3.32,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        258,
+        84,
+        346,
+        128
+      ]
+    },
+    {
+      "frame": 83,
+      "t": 3.32,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        200,
+        169,
+        232
+      ]
+    },
+    {
+      "frame": 84,
+      "t": 3.36,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        272,
+        83,
+        422,
+        135
+      ]
+    },
+    {
+      "frame": 84,
+      "t": 3.36,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        255,
+        84,
+        343,
+        128
+      ]
+    },
+    {
+      "frame": 84,
+      "t": 3.36,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        202,
+        169,
+        234
+      ]
+    },
+    {
+      "frame": 85,
+      "t": 3.4,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        275,
+        83,
+        425,
+        135
+      ]
+    },
+    {
+      "frame": 85,
+      "t": 3.4,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        251,
+        84,
+        339,
+        128
+      ]
+    },
+    {
+      "frame": 85,
+      "t": 3.4,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        87,
+        203,
+        169,
+        235
+      ]
+    },
+    {
+      "frame": 86,
+      "t": 3.44,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        278,
+        82,
+        428,
+        134
+      ]
+    },
+    {
+      "frame": 86,
+      "t": 3.44,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        248,
+        84,
+        336,
+        128
+      ]
+    },
+    {
+      "frame": 86,
+      "t": 3.44,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        204,
+        168,
+        236
+      ]
+    },
+    {
+      "frame": 87,
+      "t": 3.48,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        281,
+        81,
+        431,
+        133
+      ]
+    },
+    {
+      "frame": 87,
+      "t": 3.48,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        245,
+        85,
+        333,
+        129
+      ]
+    },
+    {
+      "frame": 87,
+      "t": 3.48,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        206,
+        168,
+        238
+      ]
+    },
+    {
+      "frame": 88,
+      "t": 3.52,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        283,
+        81,
+        433,
+        133
+      ]
+    },
+    {
+      "frame": 88,
+      "t": 3.52,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        242,
+        85,
+        330,
+        129
+      ]
+    },
+    {
+      "frame": 88,
+      "t": 3.52,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        208,
+        168,
+        240
+      ]
+    },
+    {
+      "frame": 89,
+      "t": 3.56,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        286,
+        80,
+        436,
+        132
+      ]
+    },
+    {
+      "frame": 89,
+      "t": 3.56,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        239,
+        85,
+        327,
+        129
+      ]
+    },
+    {
+      "frame": 89,
+      "t": 3.56,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        86,
+        209,
+        168,
+        241
+      ]
+    },
+    {
+      "frame": 90,
+      "t": 3.6,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        289,
+        80,
+        439,
+        132
+      ]
+    },
+    {
+      "frame": 90,
+      "t": 3.6,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        236,
+        86,
+        324,
+        130
+      ]
+    },
+    {
+      "frame": 90,
+      "t": 3.6,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        85,
+        211,
+        167,
+        243
+      ]
+    },
+    {
+      "frame": 91,
+      "t": 3.64,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        292,
+        79,
+        442,
+        131
+      ]
+    },
+    {
+      "frame": 91,
+      "t": 3.64,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        232,
+        86,
+        320,
+        130
+      ]
+    },
+    {
+      "frame": 91,
+      "t": 3.64,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        85,
+        213,
+        167,
+        245
+      ]
+    },
+    {
+      "frame": 92,
+      "t": 3.68,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        295,
+        78,
+        445,
+        130
+      ]
+    },
+    {
+      "frame": 92,
+      "t": 3.68,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        229,
+        87,
+        317,
+        131
+      ]
+    },
+    {
+      "frame": 92,
+      "t": 3.68,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        85,
+        215,
+        167,
+        247
+      ]
+    },
+    {
+      "frame": 93,
+      "t": 3.72,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        298,
+        78,
+        448,
+        130
+      ]
+    },
+    {
+      "frame": 93,
+      "t": 3.72,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        226,
+        87,
+        314,
+        131
+      ]
+    },
+    {
+      "frame": 93,
+      "t": 3.72,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        84,
+        217,
+        166,
+        249
+      ]
+    },
+    {
+      "frame": 94,
+      "t": 3.76,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        301,
+        77,
+        451,
+        129
+      ]
+    },
+    {
+      "frame": 94,
+      "t": 3.76,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        223,
+        88,
+        311,
+        132
+      ]
+    },
+    {
+      "frame": 94,
+      "t": 3.76,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        84,
+        219,
+        166,
+        251
+      ]
+    },
+    {
+      "frame": 95,
+      "t": 3.8,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        304,
+        77,
+        454,
+        129
+      ]
+    },
+    {
+      "frame": 95,
+      "t": 3.8,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        220,
+        88,
+        308,
+        132
+      ]
+    },
+    {
+      "frame": 95,
+      "t": 3.8,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        84,
+        221,
+        166,
+        253
+      ]
+    },
+    {
+      "frame": 96,
+      "t": 3.84,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        307,
+        76,
+        457,
+        128
+      ]
+    },
+    {
+      "frame": 96,
+      "t": 3.84,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        217,
+        89,
+        305,
+        133
+      ]
+    },
+    {
+      "frame": 96,
+      "t": 3.84,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        83,
+        223,
+        165,
+        255
+      ]
+    },
+    {
+      "frame": 97,
+      "t": 3.88,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        309,
+        76,
+        459,
+        128
+      ]
+    },
+    {
+      "frame": 97,
+      "t": 3.88,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        214,
+        89,
+        302,
+        133
+      ]
+    },
+    {
+      "frame": 97,
+      "t": 3.88,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        83,
+        225,
+        165,
+        257
+      ]
+    },
+    {
+      "frame": 98,
+      "t": 3.92,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        312,
+        75,
+        462,
+        127
+      ]
+    },
+    {
+      "frame": 98,
+      "t": 3.92,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        210,
+        90,
+        298,
+        134
+      ]
+    },
+    {
+      "frame": 98,
+      "t": 3.92,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        83,
+        228,
+        165,
+        260
+      ]
+    },
+    {
+      "frame": 99,
+      "t": 3.96,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        315,
+        75,
+        465,
+        127
+      ]
+    },
+    {
+      "frame": 99,
+      "t": 3.96,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        207,
+        90,
+        295,
+        134
+      ]
+    },
+    {
+      "frame": 99,
+      "t": 3.96,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        82,
+        230,
+        164,
+        262
+      ]
+    },
+    {
+      "frame": 100,
+      "t": 4.0,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        318,
+        75,
+        468,
+        127
+      ]
+    },
+    {
+      "frame": 100,
+      "t": 4.0,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        204,
+        91,
+        292,
+        135
+      ]
+    },
+    {
+      "frame": 100,
+      "t": 4.0,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        82,
+        231,
+        164,
+        263
+      ]
+    },
+    {
+      "frame": 101,
+      "t": 4.04,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        321,
+        74,
+        471,
+        126
+      ]
+    },
+    {
+      "frame": 101,
+      "t": 4.04,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        201,
+        91,
+        289,
+        135
+      ]
+    },
+    {
+      "frame": 101,
+      "t": 4.04,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        81,
+        233,
+        163,
+        265
+      ]
+    },
+    {
+      "frame": 102,
+      "t": 4.08,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        324,
+        74,
+        474,
+        126
+      ]
+    },
+    {
+      "frame": 102,
+      "t": 4.08,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        198,
+        92,
+        286,
+        136
+      ]
+    },
+    {
+      "frame": 102,
+      "t": 4.08,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        81,
+        235,
+        163,
+        267
+      ]
+    },
+    {
+      "frame": 103,
+      "t": 4.12,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        327,
+        74,
+        477,
+        126
+      ]
+    },
+    {
+      "frame": 103,
+      "t": 4.12,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        195,
+        93,
+        283,
+        137
+      ]
+    },
+    {
+      "frame": 103,
+      "t": 4.12,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        80,
+        238,
+        162,
+        270
+      ]
+    },
+    {
+      "frame": 104,
+      "t": 4.16,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        330,
+        73,
+        480,
+        125
+      ]
+    },
+    {
+      "frame": 104,
+      "t": 4.16,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        191,
+        93,
+        279,
+        137
+      ]
+    },
+    {
+      "frame": 104,
+      "t": 4.16,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        80,
+        240,
+        162,
+        272
+      ]
+    },
+    {
+      "frame": 105,
+      "t": 4.2,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        333,
+        73,
+        483,
+        125
+      ]
+    },
+    {
+      "frame": 105,
+      "t": 4.2,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        188,
+        94,
+        276,
+        138
+      ]
+    },
+    {
+      "frame": 105,
+      "t": 4.2,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        80,
+        242,
+        162,
+        274
+      ]
+    },
+    {
+      "frame": 106,
+      "t": 4.24,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        335,
+        73,
+        485,
+        125
+      ]
+    },
+    {
+      "frame": 106,
+      "t": 4.24,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        185,
+        95,
+        273,
+        139
+      ]
+    },
+    {
+      "frame": 106,
+      "t": 4.24,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        79,
+        244,
+        161,
+        276
+      ]
+    },
+    {
+      "frame": 107,
+      "t": 4.28,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        338,
+        73,
+        488,
+        125
+      ]
+    },
+    {
+      "frame": 107,
+      "t": 4.28,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        182,
+        95,
+        270,
+        139
+      ]
+    },
+    {
+      "frame": 107,
+      "t": 4.28,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        78,
+        246,
+        160,
+        278
+      ]
+    },
+    {
+      "frame": 108,
+      "t": 4.32,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        341,
+        73,
+        491,
+        125
+      ]
+    },
+    {
+      "frame": 108,
+      "t": 4.32,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        179,
+        96,
+        267,
+        140
+      ]
+    },
+    {
+      "frame": 108,
+      "t": 4.32,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        78,
+        248,
+        160,
+        280
+      ]
+    },
+    {
+      "frame": 109,
+      "t": 4.36,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        344,
+        73,
+        494,
+        125
+      ]
+    },
+    {
+      "frame": 109,
+      "t": 4.36,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        176,
+        97,
+        264,
+        141
+      ]
+    },
+    {
+      "frame": 109,
+      "t": 4.36,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        77,
+        250,
+        159,
+        282
+      ]
+    },
+    {
+      "frame": 110,
+      "t": 4.4,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        347,
+        73,
+        497,
+        125
+      ]
+    },
+    {
+      "frame": 110,
+      "t": 4.4,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        173,
+        97,
+        261,
+        141
+      ]
+    },
+    {
+      "frame": 110,
+      "t": 4.4,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        77,
+        251,
+        159,
+        283
+      ]
+    },
+    {
+      "frame": 111,
+      "t": 4.44,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        350,
+        73,
+        500,
+        125
+      ]
+    },
+    {
+      "frame": 111,
+      "t": 4.44,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        169,
+        98,
+        257,
+        142
+      ]
+    },
+    {
+      "frame": 111,
+      "t": 4.44,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        76,
+        253,
+        158,
+        285
+      ]
+    },
+    {
+      "frame": 112,
+      "t": 4.48,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        353,
+        73,
+        503,
+        125
+      ]
+    },
+    {
+      "frame": 112,
+      "t": 4.48,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        166,
+        98,
+        254,
+        142
+      ]
+    },
+    {
+      "frame": 112,
+      "t": 4.48,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        76,
+        255,
+        158,
+        287
+      ]
+    },
+    {
+      "frame": 113,
+      "t": 4.52,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        356,
+        73,
+        506,
+        125
+      ]
+    },
+    {
+      "frame": 113,
+      "t": 4.52,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        163,
+        98,
+        251,
+        142
+      ]
+    },
+    {
+      "frame": 113,
+      "t": 4.52,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        75,
+        256,
+        157,
+        288
+      ]
+    },
+    {
+      "frame": 114,
+      "t": 4.56,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        358,
+        73,
+        508,
+        125
+      ]
+    },
+    {
+      "frame": 114,
+      "t": 4.56,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        160,
+        99,
+        248,
+        143
+      ]
+    },
+    {
+      "frame": 114,
+      "t": 4.56,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        74,
+        258,
+        156,
+        290
+      ]
+    },
+    {
+      "frame": 115,
+      "t": 4.6,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        361,
+        73,
+        511,
+        125
+      ]
+    },
+    {
+      "frame": 115,
+      "t": 4.6,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        157,
+        100,
+        245,
+        144
+      ]
+    },
+    {
+      "frame": 115,
+      "t": 4.6,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        74,
+        259,
+        156,
+        291
+      ]
+    },
+    {
+      "frame": 116,
+      "t": 4.64,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        364,
+        73,
+        514,
+        125
+      ]
+    },
+    {
+      "frame": 116,
+      "t": 4.64,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        154,
+        100,
+        242,
+        144
+      ]
+    },
+    {
+      "frame": 116,
+      "t": 4.64,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        73,
+        260,
+        155,
+        292
+      ]
+    },
+    {
+      "frame": 117,
+      "t": 4.68,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        367,
+        73,
+        517,
+        125
+      ]
+    },
+    {
+      "frame": 117,
+      "t": 4.68,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        150,
+        101,
+        238,
+        145
+      ]
+    },
+    {
+      "frame": 117,
+      "t": 4.68,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        72,
+        261,
+        154,
+        293
+      ]
+    },
+    {
+      "frame": 118,
+      "t": 4.72,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        370,
+        73,
+        520,
+        125
+      ]
+    },
+    {
+      "frame": 118,
+      "t": 4.72,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        147,
+        102,
+        235,
+        146
+      ]
+    },
+    {
+      "frame": 118,
+      "t": 4.72,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        72,
+        262,
+        154,
+        294
+      ]
+    },
+    {
+      "frame": 119,
+      "t": 4.76,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        373,
+        73,
+        523,
+        125
+      ]
+    },
+    {
+      "frame": 119,
+      "t": 4.76,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        144,
+        102,
+        232,
+        146
+      ]
+    },
+    {
+      "frame": 119,
+      "t": 4.76,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        71,
+        263,
+        153,
+        295
+      ]
+    },
+    {
+      "frame": 120,
+      "t": 4.8,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        376,
+        74,
+        526,
+        126
+      ]
+    },
+    {
+      "frame": 120,
+      "t": 4.8,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        141,
+        103,
+        229,
+        147
+      ]
+    },
+    {
+      "frame": 120,
+      "t": 4.8,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        70,
+        263,
+        152,
+        295
+      ]
+    },
+    {
+      "frame": 121,
+      "t": 4.84,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        379,
+        74,
+        529,
+        126
+      ]
+    },
+    {
+      "frame": 121,
+      "t": 4.84,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        138,
+        104,
+        226,
+        148
+      ]
+    },
+    {
+      "frame": 121,
+      "t": 4.84,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        70,
+        264,
+        152,
+        296
+      ]
+    },
+    {
+      "frame": 122,
+      "t": 4.88,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        382,
+        74,
+        532,
+        126
+      ]
+    },
+    {
+      "frame": 122,
+      "t": 4.88,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        135,
+        104,
+        223,
+        148
+      ]
+    },
+    {
+      "frame": 122,
+      "t": 4.88,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        69,
+        264,
+        151,
+        296
+      ]
+    },
+    {
+      "frame": 123,
+      "t": 4.92,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        384,
+        74,
+        534,
+        126
+      ]
+    },
+    {
+      "frame": 123,
+      "t": 4.92,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        132,
+        105,
+        220,
+        149
+      ]
+    },
+    {
+      "frame": 123,
+      "t": 4.92,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        68,
+        264,
+        150,
+        296
+      ]
+    },
+    {
+      "frame": 124,
+      "t": 4.96,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        387,
+        75,
+        537,
+        127
+      ]
+    },
+    {
+      "frame": 124,
+      "t": 4.96,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        128,
+        105,
+        216,
+        149
+      ]
+    },
+    {
+      "frame": 124,
+      "t": 4.96,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        68,
+        264,
+        150,
+        296
+      ]
+    },
+    {
+      "frame": 125,
+      "t": 5.0,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        390,
+        75,
+        540,
+        127
+      ]
+    },
+    {
+      "frame": 125,
+      "t": 5.0,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        125,
+        106,
+        213,
+        150
+      ]
+    },
+    {
+      "frame": 125,
+      "t": 5.0,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        67,
+        264,
+        149,
+        296
+      ]
+    },
+    {
+      "frame": 126,
+      "t": 5.04,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        393,
+        76,
+        543,
+        128
+      ]
+    },
+    {
+      "frame": 126,
+      "t": 5.04,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        122,
+        107,
+        210,
+        151
+      ]
+    },
+    {
+      "frame": 126,
+      "t": 5.04,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        66,
+        264,
+        148,
+        296
+      ]
+    },
+    {
+      "frame": 127,
+      "t": 5.08,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        396,
+        76,
+        546,
+        128
+      ]
+    },
+    {
+      "frame": 127,
+      "t": 5.08,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        119,
+        107,
+        207,
+        151
+      ]
+    },
+    {
+      "frame": 127,
+      "t": 5.08,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        65,
+        264,
+        147,
+        296
+      ]
+    },
+    {
+      "frame": 128,
+      "t": 5.12,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        399,
+        77,
+        549,
+        129
+      ]
+    },
+    {
+      "frame": 128,
+      "t": 5.12,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        116,
+        108,
+        204,
+        152
+      ]
+    },
+    {
+      "frame": 128,
+      "t": 5.12,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        65,
+        263,
+        147,
+        295
+      ]
+    },
+    {
+      "frame": 129,
+      "t": 5.16,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        402,
+        77,
+        552,
+        129
+      ]
+    },
+    {
+      "frame": 129,
+      "t": 5.16,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        113,
+        108,
+        201,
+        152
+      ]
+    },
+    {
+      "frame": 129,
+      "t": 5.16,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        64,
+        263,
+        146,
+        295
+      ]
+    },
+    {
+      "frame": 130,
+      "t": 5.2,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        405,
+        78,
+        555,
+        130
+      ]
+    },
+    {
+      "frame": 130,
+      "t": 5.2,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        109,
+        109,
+        197,
+        153
+      ]
+    },
+    {
+      "frame": 130,
+      "t": 5.2,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        63,
+        262,
+        145,
+        294
+      ]
+    },
+    {
+      "frame": 131,
+      "t": 5.24,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        408,
+        78,
+        558,
+        130
+      ]
+    },
+    {
+      "frame": 131,
+      "t": 5.24,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        106,
+        109,
+        194,
+        153
+      ]
+    },
+    {
+      "frame": 131,
+      "t": 5.24,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        62,
+        261,
+        144,
+        293
+      ]
+    },
+    {
+      "frame": 132,
+      "t": 5.28,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        410,
+        79,
+        560,
+        131
+      ]
+    },
+    {
+      "frame": 132,
+      "t": 5.28,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        103,
+        110,
+        191,
+        154
+      ]
+    },
+    {
+      "frame": 132,
+      "t": 5.28,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        62,
+        260,
+        144,
+        292
+      ]
+    },
+    {
+      "frame": 133,
+      "t": 5.32,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        413,
+        79,
+        563,
+        131
+      ]
+    },
+    {
+      "frame": 133,
+      "t": 5.32,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        100,
+        110,
+        188,
+        154
+      ]
+    },
+    {
+      "frame": 133,
+      "t": 5.32,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        61,
+        259,
+        143,
+        291
+      ]
+    },
+    {
+      "frame": 134,
+      "t": 5.36,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        416,
+        80,
+        566,
+        132
+      ]
+    },
+    {
+      "frame": 134,
+      "t": 5.36,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        97,
+        110,
+        185,
+        154
+      ]
+    },
+    {
+      "frame": 134,
+      "t": 5.36,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        60,
+        258,
+        142,
+        290
+      ]
+    },
+    {
+      "frame": 135,
+      "t": 5.4,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        419,
+        80,
+        569,
+        132
+      ]
+    },
+    {
+      "frame": 135,
+      "t": 5.4,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        94,
+        111,
+        182,
+        155
+      ]
+    },
+    {
+      "frame": 135,
+      "t": 5.4,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        59,
+        257,
+        141,
+        289
+      ]
+    },
+    {
+      "frame": 136,
+      "t": 5.44,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        422,
+        81,
+        572,
+        133
+      ]
+    },
+    {
+      "frame": 136,
+      "t": 5.44,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        91,
+        111,
+        179,
+        155
+      ]
+    },
+    {
+      "frame": 136,
+      "t": 5.44,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        58,
+        255,
+        140,
+        287
+      ]
+    },
+    {
+      "frame": 137,
+      "t": 5.48,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        425,
+        82,
+        575,
+        134
+      ]
+    },
+    {
+      "frame": 137,
+      "t": 5.48,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        87,
+        111,
+        175,
+        155
+      ]
+    },
+    {
+      "frame": 137,
+      "t": 5.48,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        58,
+        254,
+        140,
+        286
+      ]
+    },
+    {
+      "frame": 138,
+      "t": 5.52,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        428,
+        82,
+        578,
+        134
+      ]
+    },
+    {
+      "frame": 138,
+      "t": 5.52,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        84,
+        112,
+        172,
+        156
+      ]
+    },
+    {
+      "frame": 138,
+      "t": 5.52,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        57,
+        252,
+        139,
+        284
+      ]
+    },
+    {
+      "frame": 139,
+      "t": 5.56,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        431,
+        83,
+        581,
+        135
+      ]
+    },
+    {
+      "frame": 139,
+      "t": 5.56,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        81,
+        112,
+        169,
+        156
+      ]
+    },
+    {
+      "frame": 139,
+      "t": 5.56,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        56,
+        250,
+        138,
+        282
+      ]
+    },
+    {
+      "frame": 140,
+      "t": 5.6,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        434,
+        84,
+        584,
+        136
+      ]
+    },
+    {
+      "frame": 140,
+      "t": 5.6,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        78,
+        112,
+        166,
+        156
+      ]
+    },
+    {
+      "frame": 140,
+      "t": 5.6,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        55,
+        248,
+        137,
+        280
+      ]
+    },
+    {
+      "frame": 141,
+      "t": 5.64,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        436,
+        85,
+        586,
+        137
+      ]
+    },
+    {
+      "frame": 141,
+      "t": 5.64,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        75,
+        113,
+        163,
+        157
+      ]
+    },
+    {
+      "frame": 141,
+      "t": 5.64,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        54,
+        246,
+        136,
+        278
+      ]
+    },
+    {
+      "frame": 142,
+      "t": 5.68,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        439,
+        85,
+        589,
+        137
+      ]
+    },
+    {
+      "frame": 142,
+      "t": 5.68,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        72,
+        113,
+        160,
+        157
+      ]
+    },
+    {
+      "frame": 142,
+      "t": 5.68,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        53,
+        244,
+        135,
+        276
+      ]
+    },
+    {
+      "frame": 143,
+      "t": 5.72,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        442,
+        86,
+        592,
+        138
+      ]
+    },
+    {
+      "frame": 143,
+      "t": 5.72,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        68,
+        113,
+        156,
+        157
+      ]
+    },
+    {
+      "frame": 143,
+      "t": 5.72,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        53,
+        242,
+        135,
+        274
+      ]
+    },
+    {
+      "frame": 144,
+      "t": 5.76,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        445,
+        87,
+        595,
+        139
+      ]
+    },
+    {
+      "frame": 144,
+      "t": 5.76,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        65,
+        113,
+        153,
+        157
+      ]
+    },
+    {
+      "frame": 144,
+      "t": 5.76,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        52,
+        240,
+        134,
+        272
+      ]
+    },
+    {
+      "frame": 145,
+      "t": 5.8,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        448,
+        87,
+        598,
+        139
+      ]
+    },
+    {
+      "frame": 145,
+      "t": 5.8,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        62,
+        113,
+        150,
+        157
+      ]
+    },
+    {
+      "frame": 145,
+      "t": 5.8,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        51,
+        238,
+        133,
+        270
+      ]
+    },
+    {
+      "frame": 146,
+      "t": 5.84,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        451,
+        88,
+        601,
+        140
+      ]
+    },
+    {
+      "frame": 146,
+      "t": 5.84,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        59,
+        113,
+        147,
+        157
+      ]
+    },
+    {
+      "frame": 146,
+      "t": 5.84,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        50,
+        236,
+        132,
+        268
+      ]
+    },
+    {
+      "frame": 147,
+      "t": 5.88,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        454,
+        89,
+        604,
+        141
+      ]
+    },
+    {
+      "frame": 147,
+      "t": 5.88,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        56,
+        113,
+        144,
+        157
+      ]
+    },
+    {
+      "frame": 147,
+      "t": 5.88,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        49,
+        234,
+        131,
+        266
+      ]
+    },
+    {
+      "frame": 148,
+      "t": 5.92,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        457,
+        90,
+        607,
+        142
+      ]
+    },
+    {
+      "frame": 148,
+      "t": 5.92,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        53,
+        113,
+        141,
+        157
+      ]
+    },
+    {
+      "frame": 148,
+      "t": 5.92,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        48,
+        232,
+        130,
+        264
+      ]
+    },
+    {
+      "frame": 149,
+      "t": 5.96,
+      "gt_id": 1,
+      "cls": "scoreboard",
+      "xyxy": [
+        460,
+        90,
+        610,
+        142
+      ]
+    },
+    {
+      "frame": 149,
+      "t": 5.96,
+      "gt_id": 2,
+      "cls": "channel_logo",
+      "xyxy": [
+        50,
+        114,
+        138,
+        158
+      ]
+    },
+    {
+      "frame": 149,
+      "t": 5.96,
+      "gt_id": 3,
+      "cls": "live_badge",
+      "xyxy": [
+        48,
+        230,
+        130,
+        262
+      ]
+    }
+  ]
+}

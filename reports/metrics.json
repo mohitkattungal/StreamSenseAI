@@ -1,0 +1,493 @@
+{
+  "detection": {
+    "test_images": 60,
+    "classes": [
+      "scoreboard",
+      "channel_logo",
+      "lower_third",
+      "live_badge"
+    ],
+    "pretrained": {
+      "mAP_50": 0.0,
+      "mAP_50_95": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "per_class_ap50": {
+        "scoreboard": 0.0,
+        "channel_logo": 0.0,
+        "lower_third": 0.0,
+        "live_badge": 0.0
+      },
+      "per_class_ap50_95": {
+        "scoreboard": 0.0,
+        "channel_logo": 0.0,
+        "lower_third": 0.0,
+        "live_badge": 0.0
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          41,
+          41,
+          43,
+          46,
+          9
+        ]
+      ]
+    },
+    "finetuned": {
+      "mAP_50": 1.0,
+      "mAP_50_95": 0.9347,
+      "precision": 0.9884,
+      "recall": 1.0,
+      "per_class_ap50": {
+        "scoreboard": 1.0,
+        "channel_logo": 1.0,
+        "lower_third": 1.0,
+        "live_badge": 1.0
+      },
+      "per_class_ap50_95": {
+        "scoreboard": 0.9346,
+        "channel_logo": 0.9649,
+        "lower_third": 0.9297,
+        "live_badge": 0.9097
+      },
+      "confusion_matrix": [
+        [
+          41,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          41,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          43,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          46,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "onnx_benchmark": {
+    "pytorch_cpu": {
+      "mean_ms": 145.56,
+      "p50_ms": 142.64,
+      "p95_ms": 173.29,
+      "fps": 6.87
+    },
+    "onnx_cpu": {
+      "mean_ms": 73.4,
+      "p50_ms": 73.28,
+      "p95_ms": 78.42,
+      "fps": 13.62
+    },
+    "speedup": {
+      "factor": 1.98
+    }
+  },
+  "tracking": {
+    "total_gt_boxes": 450,
+    "total_pred_boxes": 437,
+    "unique_gt_ids": 3,
+    "unique_pred_ids": 4,
+    "tp": 432,
+    "fp": 5,
+    "fn": 18,
+    "id_switches": 4,
+    "fragmentations": 4,
+    "idf1": 0.9696,
+    "mota": 0.94
+  },
+  "audio_enhancement": {
+    "noisereduce": [
+      {
+        "snr_db": 0,
+        "input_si_sdr_db": 0.038,
+        "output_si_sdr_db": 5.165,
+        "improvement_db": 5.127
+      },
+      {
+        "snr_db": 5,
+        "input_si_sdr_db": 5.021,
+        "output_si_sdr_db": 9.926,
+        "improvement_db": 4.905
+      },
+      {
+        "snr_db": 10,
+        "input_si_sdr_db": 10.012,
+        "output_si_sdr_db": 13.237,
+        "improvement_db": 3.225
+      }
+    ],
+    "separation": [
+      {
+        "snr_db": 0,
+        "backend": "htdemucs",
+        "input_si_sdr_db": -0.095,
+        "output_si_sdr_db": 13.747,
+        "improvement_db": 13.842
+      },
+      {
+        "snr_db": 5,
+        "backend": "htdemucs",
+        "input_si_sdr_db": 4.947,
+        "output_si_sdr_db": 16.393,
+        "improvement_db": 11.446
+      },
+      {
+        "snr_db": 10,
+        "backend": "htdemucs",
+        "input_si_sdr_db": 9.97,
+        "output_si_sdr_db": 18.66,
+        "improvement_db": 8.689
+      }
+    ]
+  },
+  "audio_classification": {
+    "num_clips": 24,
+    "macro_f1": 1.0,
+    "per_class": {
+      "speech": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "music": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "silence": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "applause_crowd": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "fingerprint": {
+    "index_tracks": 100,
+    "total_hashes": 2947701,
+    "index_build_s": 70.31,
+    "num_queries": 20,
+    "query_duration_s": 10.0,
+    "conditions": {
+      "clean_10s_cut": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mean_query_ms": 1072.92
+      },
+      "noise_10db": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mean_query_ms": 4448.4
+      },
+      "mp3_64kbps": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mean_query_ms": 4596.33
+      },
+      "speed_plus_3pct": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mean_query_ms": 8576.79
+      },
+      "speed_minus_3pct": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mean_query_ms": 5557.66
+      },
+      "speed_resample_3pct": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mean_query_ms": 279.36
+      }
+    }
+  },
+  "asr": {
+    "dataset": "google/fleurs (test split)",
+    "normalizer": "Unicode NFC -> lowercase -> strip punctuation (keep Devanagari U+0900..U+097F) -> collapse spaces",
+    "der": null,
+    "der_note": "Skipped for FLEURS (single-speaker utterances, no RTTM ground truth); unit-tested on synthetic multi-speaker turns.",
+    "results": [
+      {
+        "model": "tiny",
+        "language": "en",
+        "num_utterances": 10,
+        "audio_duration_s": 90.98,
+        "process_time_s": 22.76,
+        "rtf": 0.2501,
+        "wer": 0.1368,
+        "cer": 0.0629
+      },
+      {
+        "model": "base",
+        "language": "en",
+        "num_utterances": 10,
+        "audio_duration_s": 90.98,
+        "process_time_s": 55.84,
+        "rtf": 0.6138,
+        "wer": 0.0802,
+        "cer": 0.038
+      },
+      {
+        "model": "small",
+        "language": "en",
+        "num_utterances": 10,
+        "audio_duration_s": 90.98,
+        "process_time_s": 187.28,
+        "rtf": 2.0584,
+        "wer": 0.0613,
+        "cer": 0.0256
+      },
+      {
+        "model": "tiny",
+        "language": "hi",
+        "num_utterances": 10,
+        "audio_duration_s": 113.64,
+        "process_time_s": 185.76,
+        "rtf": 1.6346,
+        "wer": 1.1386,
+        "cer": 0.9896
+      },
+      {
+        "model": "base",
+        "language": "hi",
+        "num_utterances": 10,
+        "audio_duration_s": 113.64,
+        "process_time_s": 319.37,
+        "rtf": 2.8103,
+        "wer": 1.1124,
+        "cer": 0.9384
+      },
+      {
+        "model": "small",
+        "language": "hi",
+        "num_utterances": 10,
+        "audio_duration_s": 113.64,
+        "process_time_s": 1268.34,
+        "rtf": 11.161,
+        "wer": 0.5768,
+        "cer": 0.2212
+      },
+      {
+        "model": "tiny",
+        "language": "mr",
+        "num_utterances": 10,
+        "audio_duration_s": 118.74,
+        "process_time_s": 204.97,
+        "rtf": 1.7262,
+        "wer": 1.2582,
+        "cer": 1.0529
+      },
+      {
+        "model": "base",
+        "language": "mr",
+        "num_utterances": 10,
+        "audio_duration_s": 118.74,
+        "process_time_s": 475.09,
+        "rtf": 4.0011,
+        "wer": 1.1374,
+        "cer": 0.9698
+      },
+      {
+        "model": "small",
+        "language": "mr",
+        "num_utterances": 10,
+        "audio_duration_s": 118.74,
+        "process_time_s": 2609.82,
+        "rtf": 21.9793,
+        "wer": 1.1264,
+        "cer": 0.6339
+      }
+    ],
+    "demucs_ablation_5db_music": {
+      "without_separation": {
+        "model": "base",
+        "language": "en",
+        "num_utterances": 5,
+        "audio_duration_s": 40.86,
+        "process_time_s": 24.83,
+        "rtf": 0.6077,
+        "wer": 0.2115,
+        "cer": 0.1056
+      },
+      "with_htdemucs": {
+        "model": "base",
+        "language": "en",
+        "num_utterances": 5,
+        "audio_duration_s": 40.86,
+        "process_time_s": 1436.22,
+        "rtf": 35.1499,
+        "wer": 0.125,
+        "cer": 0.044
+      }
+    }
+  },
+  "vlm": {
+    "source": "deterministic_36_shot_ott_benchmark",
+    "num_shots": 36,
+    "tag_precision": 0.9444,
+    "tag_recall": 0.9444,
+    "tag_f1": 0.9444,
+    "event_accuracy": 1.0,
+    "json_validity_rate": 1.0,
+    "cache_hit_rate": 0.0,
+    "grounding_checks": 4,
+    "grounding_disagreement_rate": 0.0,
+    "avg_latency_ms": 1.48,
+    "cost_per_min_usd": 0.0,
+    "providers_used": {
+      "heuristic_fallback": 48
+    }
+  },
+  "retrieval": {
+    "num_clips": 24,
+    "num_queries": 20,
+    "visual_model": "open_clip ViT-B-32 (laion2b_s34b_b79k)",
+    "text_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "audio_model": "mfcc_mel_120d",
+    "ablation": {
+      "visual_only": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "audio_only": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "text_only": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "multimodal_fused": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    }
+  },
+  "shots": {
+    "benchmark": "synthetic_12s_6shots_pan_plus_dissolve",
+    "num_gt_cuts": 5,
+    "tolerance_s": 0.3,
+    "detectors": {
+      "content": {
+        "tp": 4.0,
+        "fp": 0.0,
+        "fn": 1.0,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "mean_error_ms": 20.0,
+        "predicted_shots": 5.0,
+        "runtime_ms": 4483.34
+      },
+      "adaptive": {
+        "tp": 5.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_error_ms": 16.0,
+        "predicted_shots": 6.0,
+        "runtime_ms": 3178.91
+      },
+      "histogram": {
+        "tp": 5.0,
+        "fp": 0.0,
+        "fn": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "mean_error_ms": 8.0,
+        "predicted_shots": 6.0,
+        "runtime_ms": 555.05
+      }
+    }
+  },
+  "latency": {
+    "device": "cpu",
+    "asr_model": "tiny",
+    "media_duration_s": 6.0,
+    "total_elapsed_s": 210.541,
+    "end_to_end_rtf": 35.09,
+    "stage_elapsed_s": {
+      "ingest": 4.523,
+      "shots": 0.901,
+      "vision": 52.354,
+      "audio_ai": 10.092,
+      "speech": 5.71,
+      "vlm": 0.072,
+      "search": 85.231,
+      "highlights": 13.522
+    },
+    "figure_path": "reports/figures/stage_latency.png"
+  }
+}

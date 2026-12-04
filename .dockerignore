@@ -1,0 +1,17 @@
+.venv/
+.git/
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+.coverage
+htmlcov/
+data/raw/
+data/interim/
+outputs/
+!.gitkeep
+
