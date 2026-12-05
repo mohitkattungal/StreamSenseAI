@@ -97,3 +97,33 @@ def test_run_pipeline_end_to_end_and_partial_failure(
     )
     assert cancelled_manifest.status == JobStatus.CANCELLED
     assert cancelled_manifest.stages["highlights"].status == StageStatus.SKIPPED
+
+
+@pytest.mark.needs_ffmpeg
+def test_tool_scoped_fast_execution_skips_heavy_stages(
+    synthetic_video: Path,
+    tmp_path: Path,
+) -> None:
+    opts = PipelineOptions(
+        tool="sub",
+        run_shots=False,
+        run_vision=False,
+        run_audio_ai=False,
+        run_speech=False,
+        run_dubbing=False,
+        run_vlm=False,
+        run_search_index=False,
+        run_highlights=False,
+        use_cache=False,
+        quality_preset="fast",
+    )
+    out_dir = tmp_path / "fast_sub"
+    manifest = run_pipeline(synthetic_video, out_dir, job_id="j_fast", options=opts)
+    assert manifest.status == JobStatus.DONE
+    assert manifest.tool_used == "sub"
+    assert manifest.stages["ingest"].status == StageStatus.DONE
+    assert manifest.stages["shots"].status == StageStatus.SKIPPED
+    assert manifest.stages["vision"].status == StageStatus.SKIPPED
+    assert manifest.stages["highlights"].status == StageStatus.SKIPPED
+    assert (out_dir / "thumbnail.jpg").exists()
+    assert (out_dir / "preview.json").exists()

@@ -13,13 +13,19 @@ from fastapi.testclient import TestClient
 
 from streamsense.api.main import create_app
 from streamsense.config import Secrets, load_config
+from streamsense.io.subtitles import read_subtitles, write_subtitles
+from streamsense.pipeline.review import apply_review_action, build_review_items
 from streamsense.schemas import (
     HighlightReelResult,
     JobStatus,
     PipelineManifest,
+    ReviewActionRequest,
     ShotMetadata,
     StageRecord,
     StageStatus,
+    SubtitleCue,
+    TranscriptSegment,
+    VideoMetadataTags,
     VideoSummaryResult,
 )
 from streamsense.search.index import FaissStore
@@ -238,3 +244,91 @@ def test_api_cancel_and_rebuild_highlights_custom_trim(
         hl_vert = client.get(f"/videos/{jid}/highlights?variant=vertical")
         assert hl_vert.status_code == 200
         assert len(hl_vert.content) > 1000
+
+        # Library + Preview + From-Library re-run
+        lib_resp = client.get("/library")
+        assert lib_resp.status_code == 200
+        assert len(lib_resp.json()) >= 1
+        assert lib_resp.json()[0]["job_id"] == jid
+
+        prev_resp = client.get(f"/jobs/{jid}/preview")
+        assert prev_resp.status_code == 200
+        assert prev_resp.json()["job_id"] == jid
+
+        rerun = client.post(
+            "/jobs/from-library",
+            json={
+                "source_job_id": jid,
+                "options": {
+                    "tool": "sub",
+                    "run_shots": False,
+                    "run_vision": False,
+                    "run_audio_ai": False,
+                    "run_speech": False,
+                    "run_dubbing": False,
+                    "run_vlm": False,
+                    "run_search_index": False,
+                    "run_highlights": False,
+                },
+            },
+        )
+        assert rerun.status_code == 202
+
+
+def test_review_queue_build_and_persist_edits(tmp_path: Path) -> None:
+    sub_dir = tmp_path / "subtitles"
+    srt_path = sub_dir / "clip_en.srt"
+    vtt_path = sub_dir / "clip_en.vtt"
+    long_cue = SubtitleCue(
+        index=1,
+        start_s=0.0,
+        end_s=1.2,
+        text="This subtitle line is deliberately much longer than forty two characters total",
+    )
+    write_subtitles([long_cue], srt_path, apply_ott_rules=False)
+    write_subtitles([long_cue], vtt_path, apply_ott_rules=False)
+
+    ch_path = tmp_path / "chapters.json"
+    ch_path.write_text("{}", encoding="utf-8")
+
+    manifest = PipelineManifest(
+        job_id="rev1",
+        video_id="clip_demo",
+        input_path=str(tmp_path / "in.mp4"),
+        output_dir=str(tmp_path),
+        status=JobStatus.DONE,
+        subtitles={"en": str(srt_path)},
+        transcript=[TranscriptSegment(start_s=0.0, end_s=1.2, text=long_cue.text, lang="en")],
+        tags=VideoMetadataTags(
+            genres=["Sports"],
+            moods=["Tense"],
+            themes=["Match"],
+            languages=["en"],
+            content_advisory=["Rain?"],
+        ),
+        chapters_json_path=str(ch_path),
+    )
+    items = build_review_items(manifest)
+    assert any(it.kind == "cue" for it in items)
+    assert any(it.kind == "tag" and it.tag_name == "Rain?" for it in items)
+
+    cue_item = next(it for it in items if it.kind == "cue")
+    m_with_items = manifest.model_copy(update={"review_items": items})
+    updated_manifest, updated_cue = apply_review_action(
+        m_with_items,
+        cue_item.item_id,
+        ReviewActionRequest(action="approve", edited_text="Short clean cue."),
+    )
+    assert updated_cue.status == "approved"
+    assert read_subtitles(srt_path)[0].text == "Short clean cue."
+    assert read_subtitles(vtt_path)[0].text == "Short clean cue."
+
+    tag_item = next(it for it in items if it.kind == "tag")
+    updated_manifest2, updated_tag = apply_review_action(
+        updated_manifest,
+        tag_item.item_id,
+        ReviewActionRequest(action="remove"),
+    )
+    assert updated_tag.status == "removed"
+    assert updated_manifest2.tags is not None
+    assert "Rain?" not in updated_manifest2.tags.content_advisory

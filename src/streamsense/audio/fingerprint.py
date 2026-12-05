@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import logging
 import sqlite3
+import threading
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -139,10 +140,11 @@ class FingerprintIndex:
         self._inverted: dict[int, list[tuple[str, int]]] = defaultdict(list)
         self._track_hash_counts: dict[str, int] = {}
         self._conn: sqlite3.Connection | None = None
+        self._lock = threading.Lock()
 
         if self.db_path is not None:
             self.db_path.parent.mkdir(parents=True, exist_ok=True)
-            self._conn = sqlite3.connect(str(self.db_path))
+            self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
             self._init_sqlite()
 
     def _init_sqlite(self) -> None:
@@ -159,14 +161,16 @@ class FingerprintIndex:
 
     def close(self) -> None:
         """Close the underlying SQLite connection if persistent."""
-        if self._conn is not None:
-            self._conn.close()
-            self._conn = None
+        with self._lock:
+            if self._conn is not None:
+                self._conn.close()
+                self._conn = None
 
     @property
     def num_tracks(self) -> int:
         if self._conn is not None:
-            row = self._conn.execute("SELECT COUNT(*) FROM tracks").fetchone()
+            with self._lock:
+                row = self._conn.execute("SELECT COUNT(*) FROM tracks").fetchone()
             return int(row[0]) if row else 0
         return len(self._track_hash_counts)
 
@@ -178,16 +182,17 @@ class FingerprintIndex:
             )
         hashes = generate_landmark_hashes(audio, cfg=self.cfg)
         if self._conn is not None:
-            self._conn.execute("DELETE FROM hashes WHERE track_id = ?", (track_id,))
-            self._conn.execute(
-                "INSERT OR REPLACE INTO tracks(track_id, num_hashes) VALUES (?, ?)",
-                (track_id, len(hashes)),
-            )
-            self._conn.executemany(
-                "INSERT INTO hashes(hash, track_id, offset_frame) VALUES (?, ?, ?)",
-                [(h, track_id, t) for h, t in hashes],
-            )
-            self._conn.commit()
+            with self._lock:
+                self._conn.execute("DELETE FROM hashes WHERE track_id = ?", (track_id,))
+                self._conn.execute(
+                    "INSERT OR REPLACE INTO tracks(track_id, num_hashes) VALUES (?, ?)",
+                    (track_id, len(hashes)),
+                )
+                self._conn.executemany(
+                    "INSERT INTO hashes(hash, track_id, offset_frame) VALUES (?, ?, ?)",
+                    [(h, track_id, t) for h, t in hashes],
+                )
+                self._conn.commit()
         else:
             for h, t in hashes:
                 self._inverted[h].append((track_id, t))
@@ -208,15 +213,17 @@ class FingerprintIndex:
         hits: dict[int, list[tuple[str, int]]] = defaultdict(list)
         h_list = list(hash_values)
         chunk = 500
-        for i in range(0, len(h_list), chunk):
-            sub = h_list[i : i + chunk]
-            placeholders = ",".join("?" for _ in sub)
-            rows = self._conn.execute(
-                f"SELECT hash, track_id, offset_frame FROM hashes WHERE hash IN ({placeholders})",
-                sub,
-            ).fetchall()
-            for h_val, tid, off in rows:
-                hits[int(h_val)].append((str(tid), int(off)))
+        with self._lock:
+            for i in range(0, len(h_list), chunk):
+                sub = h_list[i : i + chunk]
+                placeholders = ",".join("?" for _ in sub)
+                sql = (
+                    "SELECT hash, track_id, offset_frame FROM hashes "
+                    f"WHERE hash IN ({placeholders})"
+                )
+                rows = self._conn.execute(sql, sub).fetchall()
+                for h_val, tid, off in rows:
+                    hits[int(h_val)].append((str(tid), int(off)))
         return hits
 
     def identify_array(

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -423,10 +423,65 @@ class ReframeResult(BaseModel):
     jitter_reduction_ratio: float = Field(ge=0.0)
 
 
+class ReviewItem(BaseModel):
+    """A flagged subtitle cue, dubbing line, catalogue tag, or duplicate match for human review."""
+
+    item_id: str
+    job_id: str
+    video_id: str
+    video_title: str
+    tool: Literal["sub", "dub", "reel", "tags", "check"]
+    kind: Literal["cue", "dub", "tag", "dup"]
+    team: Literal["sub", "loc", "soc", "arc"]
+    subtitle_label: str
+    lang: str = "en"
+    cue_index: int | None = None
+    timestamp_s: float = Field(default=0.0, ge=0.0)
+    duration_s: float = Field(default=2.5, ge=0.1)
+    text: str = ""
+    reason: str = ""
+    shot_id: int | None = None
+    candidate_video_id: str | None = None
+    similarity_score: float | None = None
+    tag_name: str | None = None
+    status: Literal["pending", "approved", "removed", "redo"] = "pending"
+
+
+class ReviewActionRequest(BaseModel):
+    """Human decision applied to a flagged item in the Review queue."""
+
+    action: Literal["approve", "redo", "remove", "duplicate", "keep_both", "skip"]
+    edited_text: str | None = None
+
+
+class JobPreviewResponse(BaseModel):
+    """Live progressive artifacts generated while a job is running."""
+
+    job_id: str
+    video_id: str
+    duration_s: float = 0.0
+    width: int | None = None
+    height: int | None = None
+    input_size_bytes: int = 0
+    proxy_size_bytes: int = 0
+    shots: list[Shot] = Field(default_factory=list)
+    transcript: list[TranscriptSegment] = Field(default_factory=list)
+    subtitles_preview: dict[str, list[dict[str, Any]]] = Field(default_factory=dict)
+    shot_scores: list[dict[str, Any]] = Field(default_factory=list)
+    selected_shot_ids: list[int] = Field(default_factory=list)
+    descriptions: list[ShotDescription] = Field(default_factory=list)
+    chapters: list[dict[str, Any]] = Field(default_factory=list)
+    tags: list[dict[str, Any]] = Field(default_factory=list)
+    logs: list[dict[str, Any]] = Field(default_factory=list)
+
+
 class PipelineOptions(BaseModel):
     """Stage toggles and parameters controlling end-to-end pipeline execution."""
 
+    tool: Literal["full", "sub", "dub", "reel", "tags"] = "full"
+    run_shots: bool = True
     run_vision: bool = True
+    run_audio_ai: bool = True
     run_audio_separation: bool = False
     run_speech: bool = True
     run_dubbing: bool = True
@@ -438,6 +493,25 @@ class PipelineOptions(BaseModel):
     run_transcode: bool = False
     use_cache: bool = True
     max_shots: int | None = Field(default=None, ge=1)
+    quality_preset: Literal["fast", "balanced", "best"] = "balanced"
+    subtitle_format: Literal["srt", "vtt", "both"] = "both"
+    burn_subtitles: bool = False
+    require_review: bool = True
+    target_reel_duration_s: float | None = Field(default=None, gt=0.0)
+    make_vertical: bool = True
+    make_landscape: bool = True
+    voice_gender: Literal["female", "male"] = "female"
+    include_chapters: bool = True
+    include_synopsis: bool = True
+    include_tags: bool = True
+
+
+class IngestExistingRequest(BaseModel):
+    """Run any StreamSense Desk tool wizard on a video already present in the workspace library."""
+
+    source_job_id: str
+    video_id: str | None = None
+    options: PipelineOptions = Field(default_factory=PipelineOptions)
 
 
 class StageRecord(BaseModel):
@@ -459,6 +533,7 @@ class PipelineManifest(BaseModel):
     input_path: str
     output_dir: str
     status: JobStatus
+    tool_used: str = "full"
     media_info: MediaInfo | None = None
     stages: dict[str, StageRecord] = Field(default_factory=dict)
     shots: list[Shot] = Field(default_factory=list)
@@ -467,11 +542,17 @@ class PipelineManifest(BaseModel):
     transcript: list[TranscriptSegment] = Field(default_factory=list)
     subtitles: dict[str, str] = Field(default_factory=dict)
     dubbed_videos: dict[str, str] = Field(default_factory=dict)
+    dubbed_audio_paths: dict[str, str] = Field(default_factory=dict)
+    burned_video_path: str | None = None
+    chapters_json_path: str | None = None
+    synopsis_txt_path: str | None = None
+    tags_csv_path: str | None = None
     summary: VideoSummaryResult | None = None
     tags: VideoMetadataTags | None = None
     highlights: HighlightReelResult | None = None
     hls_playlist_path: str | None = None
     duplicate_matches: list[DuplicateMatch] = Field(default_factory=list)
+    review_items: list[ReviewItem] = Field(default_factory=list)
     total_elapsed_s: float = Field(default=0.0, ge=0.0)
 
 

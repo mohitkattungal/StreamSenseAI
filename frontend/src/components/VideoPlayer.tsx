@@ -60,7 +60,7 @@ export function VideoPlayer({
     if (!video || !seekTo) return;
     video.currentTime = Math.max(0, seekTo.time);
     void video.play().catch(() => {
-      // Ignore autoplay blocks on programmatic seek
+      // Ignore browser autoplay restrictions when seeking programmatically
     });
   }, [seekTo]);
 
@@ -76,39 +76,45 @@ export function VideoPlayer({
   }, [activeCaptionLang, tracks, src]);
 
   return (
-    <div className="flex flex-col rounded-xl border border-[#232a3b] bg-[#0e121b] overflow-hidden">
-      <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-[#232a3b] bg-[#121724]">
-        <span className="text-xs font-semibold tracking-wide text-slate-200 uppercase">
-          {title}
-        </span>
+    <div className="card" style={{ overflow: "hidden" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "10px 14px",
+          borderBottom: "1px solid var(--ln)",
+          background: "var(--sf2)",
+        }}
+      >
+        <b style={{ fontSize: 13 }}>{title}</b>
         {downloadHref && (
-          <a
-            href={downloadHref}
-            download
-            className="inline-flex items-center gap-1.5 rounded-md bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-xs font-medium text-slate-200 transition"
-          >
+          <a href={downloadHref} download className="btn sm">
             <Download className="w-3.5 h-3.5" />
             {downloadLabel}
           </a>
         )}
       </div>
 
-      <div className={`relative w-full bg-black flex items-center justify-center ${aspectClass}`}>
+      <div
+        className={`relative w-full bg-[#15171c] flex items-center justify-center ${aspectClass}`}
+        style={{ maxHeight: 460 }}
+      >
         <video
           ref={videoRef}
           controls
           crossOrigin="anonymous"
           playsInline
-          className="h-full w-full object-contain"
+          className="w-full h-full object-contain"
         >
-          {tracks.map((tr) => (
+          {tracks.map((t) => (
             <track
-              key={tr.lang}
+              key={t.lang}
               kind="subtitles"
-              src={tr.src}
-              srcLang={tr.lang}
-              label={tr.label}
-              default={activeCaptionLang === tr.lang}
+              src={t.src}
+              srcLang={t.lang}
+              label={t.label}
+              default={activeCaptionLang === t.lang}
             />
           ))}
         </video>

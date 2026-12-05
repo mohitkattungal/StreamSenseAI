@@ -61,11 +61,24 @@ def create_app(
         if use_qdrant:
             v_store = create_vector_store("qdrant", qdrant_url=qdrant_url)
         else:
-            v_store = create_vector_store("faiss")
+            from streamsense.search.index import FaissStore
+
+            idx_dir = out_root / "vector_index"
+            if (idx_dir / "store.json").exists():
+                try:
+                    v_store = FaissStore.load(idx_dir)
+                except Exception as exc:
+                    log.warning("Failed to load persisted FAISS index: %s", exc)
+                    v_store = create_vector_store("faiss")
+            else:
+                v_store = create_vector_store("faiss")
+
+    fp_index = FingerprintIndex(db_path=out_root / "fingerprints.db")
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         yield
+        fp_index.close()
         job_store.close()
 
     app = FastAPI(
@@ -93,7 +106,7 @@ def create_app(
         secrets=app_secrets,
         job_store=job_store,
         vector_store=v_store,
-        fingerprint_index=FingerprintIndex(),
+        fingerprint_index=fp_index,
         output_root=out_root,
         pipeline_runner=pipeline_runner,
     )

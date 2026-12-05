@@ -27,16 +27,21 @@ from fastapi.responses import FileResponse, PlainTextResponse
 
 from streamsense.api.deps import AppState, StateDep, limiter, verify_api_key
 from streamsense.config import REPO_ROOT
+from streamsense.pipeline.review import apply_review_action, build_preview_from_manifest
 from streamsense.schemas import (
     DuplicateMatch,
     HealthResponse,
     HighlightReelResult,
+    IngestExistingRequest,
     JobCreateResponse,
+    JobPreviewResponse,
     JobStatus,
     JobStatusResponse,
     PipelineManifest,
     PipelineOptions,
     RebuildHighlightsRequest,
+    ReviewActionRequest,
+    ReviewItem,
     SearchHit,
     SearchQueryRequest,
     Shot,
@@ -97,6 +102,12 @@ def _run_job_background(
             manifest = manifest.model_copy(update={"status": JobStatus.CANCELLED})
         if not manifest_path.exists() or manifest.status == JobStatus.CANCELLED:
             manifest_path.write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
+        save_fn = getattr(state.vector_store, "save", None)
+        if callable(save_fn) and state.vector_store.count() > 0:
+            try:
+                save_fn(state.output_root / "vector_index")
+            except Exception as exc:
+                log.warning("Failed to persist vector index: %s", exc)
         state.job_store.update_status(
             job_id,
             manifest.status,
@@ -199,6 +210,47 @@ async def ingest_video(
     )
 
 
+@router.post(
+    "/jobs/from-library",
+    response_model=JobCreateResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+    dependencies=[Depends(verify_api_key)],
+    tags=["pipeline"],
+)
+def run_from_library(
+    body: IngestExistingRequest,
+    background_tasks: BackgroundTasks,
+    state: StateDep,
+) -> JobCreateResponse:
+    """Start a new tool job on a video that is already present in the library."""
+    src_path = state.job_store.get_input_path(body.source_job_id)
+    if src_path is None or not src_path.exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Source library video not found",
+        )
+    job_id = uuid.uuid4().hex[:12]
+    vid = body.video_id or f"{src_path.stem}_{job_id[:6]}"
+    job_dir = state.output_root / "jobs" / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+    created = state.job_store.create_job(job_id, vid, src_path, job_dir)
+    background_tasks.add_task(
+        _run_job_background,
+        state,
+        job_id,
+        vid,
+        src_path,
+        job_dir,
+        body.options,
+    )
+    return JobCreateResponse(
+        job_id=created.job_id,
+        video_id=created.video_id,
+        status=created.status,
+        created_at=created.created_at,
+    )
+
+
 @router.get("/jobs", response_model=list[JobStatusResponse], tags=["pipeline"])
 def list_jobs(
     state: StateDep,
@@ -215,6 +267,131 @@ def get_job(job_id: str, state: StateDep) -> JobStatusResponse:
     if job is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found")
     return job
+
+
+@router.get("/jobs/{job_id}/preview", response_model=JobPreviewResponse, tags=["pipeline"])
+def get_job_preview(job_id: str, state: StateDep) -> JobPreviewResponse:
+    """Fetch progressive live preview (shots, transcript lines, scores) for a job."""
+    job = state.job_store.get_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found")
+    if job.manifest_path and Path(job.manifest_path).exists():
+        manifest = PipelineManifest.model_validate_json(
+            Path(job.manifest_path).read_text(encoding="utf-8")
+        )
+        return build_preview_from_manifest(manifest)
+    preview_path = state.output_root / "jobs" / job_id / "preview.json"
+    if preview_path.exists():
+        return JobPreviewResponse.model_validate_json(preview_path.read_text(encoding="utf-8"))
+    return JobPreviewResponse(job_id=job_id, video_id=job.video_id)
+
+
+@router.get("/library", tags=["artifacts"])
+def list_library(
+    state: StateDep, limit: Annotated[int, Query(ge=1, le=200)] = 50
+) -> list[dict[str, Any]]:
+    """List workspace videos with capabilities, pending reviews, and downloadable artifacts."""
+    jobs = state.job_store.list_jobs(limit=limit)
+    items: list[dict[str, Any]] = []
+    for job in jobs:
+        src_path = state.job_store.get_input_path(job.job_id)
+        entry: dict[str, Any] = {
+            "job_id": job.job_id,
+            "video_id": job.video_id,
+            "filename": src_path.name if src_path else f"{job.video_id}.mp4",
+            "status": job.status.value,
+            "created_at": job.created_at,
+            "updated_at": job.updated_at,
+            "tool_used": "full",
+            "duration_s": None,
+            "width": None,
+            "height": None,
+            "subtitle_langs": [],
+            "dub_langs": [],
+            "has_highlights": False,
+            "has_vertical_highlights": False,
+            "has_tags": False,
+            "has_burned_video": False,
+            "pending_reviews": 0,
+            "has_thumbnail": (state.output_root / "jobs" / job.job_id / "thumbnail.jpg").exists(),
+        }
+        if job.manifest_path and Path(job.manifest_path).exists():
+            try:
+                manifest = PipelineManifest.model_validate_json(
+                    Path(job.manifest_path).read_text(encoding="utf-8")
+                )
+                entry["tool_used"] = manifest.tool_used
+                if manifest.media_info:
+                    entry["duration_s"] = manifest.media_info.duration_s
+                    entry["width"] = manifest.media_info.width
+                    entry["height"] = manifest.media_info.height
+                entry["subtitle_langs"] = list(manifest.subtitles.keys())
+                entry["dub_langs"] = list(manifest.dubbed_videos.keys())
+                entry["has_highlights"] = bool(
+                    manifest.highlights and manifest.highlights.reel_path
+                )
+                entry["has_vertical_highlights"] = bool(
+                    manifest.highlights and manifest.highlights.vertical_reel_path
+                )
+                entry["has_tags"] = bool(manifest.summary or manifest.tags)
+                entry["has_burned_video"] = bool(manifest.burned_video_path)
+                entry["pending_reviews"] = sum(
+                    1 for r in manifest.review_items if r.status in {"pending", "redo"}
+                )
+            except Exception:
+                pass
+        items.append(entry)
+    return items
+
+
+@router.get("/review", response_model=list[ReviewItem], tags=["review"])
+def get_review_queue(
+    state: StateDep,
+    include_resolved: bool = False,
+) -> list[ReviewItem]:
+    """Return human-review items across all processed jobs."""
+    collected: list[ReviewItem] = []
+    for job in state.job_store.list_jobs(limit=50):
+        if not job.manifest_path or not Path(job.manifest_path).exists():
+            continue
+        try:
+            manifest = PipelineManifest.model_validate_json(
+                Path(job.manifest_path).read_text(encoding="utf-8")
+            )
+        except Exception:
+            continue
+        for item in manifest.review_items:
+            if include_resolved or item.status in {"pending", "redo"}:
+                collected.append(item)
+    return collected
+
+
+@router.post(
+    "/review/{job_id}/{item_id}",
+    response_model=ReviewItem,
+    dependencies=[Depends(verify_api_key)],
+    tags=["review"],
+)
+def act_on_review_item(
+    job_id: str,
+    item_id: str,
+    body: ReviewActionRequest,
+    state: StateDep,
+) -> ReviewItem:
+    """Apply an employee decision to a review item and persist SRT/VTT/tag edits."""
+    job = state.job_store.get_job(job_id)
+    if job is None or not job.manifest_path:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Manifest not ready")
+    m_path = Path(job.manifest_path)
+    if not m_path.exists():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Manifest missing")
+    manifest = PipelineManifest.model_validate_json(m_path.read_text(encoding="utf-8"))
+    try:
+        updated_manifest, updated_item = apply_review_action(manifest, item_id, body)
+    except KeyError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    m_path.write_text(updated_manifest.model_dump_json(indent=2), encoding="utf-8")
+    return updated_item
 
 
 @router.post(
@@ -323,6 +500,74 @@ def get_dubbed_video(job_id: str, lang: str, state: StateDep) -> FileResponse:
             detail=f"Dubbed video unavailable for language '{lang}'",
         )
     return FileResponse(dub_path, media_type="video/mp4", filename=Path(dub_path).name)
+
+
+@router.get("/videos/{job_id}/thumbnail", tags=["artifacts"])
+def get_video_thumbnail(job_id: str, state: StateDep) -> FileResponse:
+    """Serve the poster JPEG frame for a video job."""
+    thumb = state.output_root / "jobs" / job_id / "thumbnail.jpg"
+    if thumb.exists():
+        return FileResponse(str(thumb), media_type="image/jpeg", filename=thumb.name)
+    kf_dir = state.output_root / "jobs" / job_id / "keyframes"
+    if kf_dir.exists():
+        first_jpg = next(iter(sorted(kf_dir.glob("*.jpg"))), None)
+        if first_jpg is not None:
+            return FileResponse(str(first_jpg), media_type="image/jpeg", filename=first_jpg.name)
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Thumbnail not available")
+
+
+@router.get("/videos/{job_id}/shots/{shot_id}/frame", tags=["artifacts"])
+def get_shot_frame(job_id: str, shot_id: int, state: StateDep) -> FileResponse:
+    """Serve a shot's extracted JPEG keyframe (works during live jobs too)."""
+    kf_dir = state.output_root / "jobs" / job_id / "keyframes"
+    candidate = kf_dir / f"shot_{shot_id:04d}.jpg"
+    if candidate.exists():
+        return FileResponse(str(candidate), media_type="image/jpeg", filename=candidate.name)
+    preview_path = state.output_root / "jobs" / job_id / "preview.json"
+    if preview_path.exists():
+        prev = JobPreviewResponse.model_validate_json(preview_path.read_text(encoding="utf-8"))
+        for sh in prev.shots:
+            if sh.shot_id == shot_id and sh.keyframe_path and Path(sh.keyframe_path).exists():
+                return FileResponse(
+                    sh.keyframe_path,
+                    media_type="image/jpeg",
+                    filename=Path(sh.keyframe_path).name,
+                )
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Shot keyframe not available")
+
+
+@router.get("/videos/{job_id}/artifacts/{kind}", tags=["artifacts"])
+def get_named_artifact(job_id: str, kind: str, state: StateDep) -> FileResponse:
+    """Download extra Desk artifacts (burned MP4, voice WAV, chapters, synopsis, tags)."""
+    manifest = get_manifest(job_id, state)
+    target_str: str | None = None
+    media_type = "application/octet-stream"
+    if kind == "burned":
+        target_str = manifest.burned_video_path
+        media_type = "video/mp4"
+    elif kind == "chapters_json":
+        target_str = manifest.chapters_json_path
+        media_type = "application/json"
+    elif kind == "synopsis_txt":
+        target_str = manifest.synopsis_txt_path
+        media_type = "text/plain"
+    elif kind == "tags_csv":
+        target_str = manifest.tags_csv_path
+        media_type = "text/csv"
+    elif kind.startswith("dub_audio_"):
+        lang = kind.removeprefix("dub_audio_")
+        target_str = manifest.dubbed_audio_paths.get(lang)
+        media_type = "audio/wav"
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail=f"Unknown artifact: {kind}"
+        )
+
+    if not target_str or not Path(target_str).exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=f"Artifact '{kind}' unavailable"
+        )
+    return FileResponse(target_str, media_type=media_type, filename=Path(target_str).name)
 
 
 @router.get("/videos/{job_id}/hls/{file_path:path}", tags=["artifacts"])

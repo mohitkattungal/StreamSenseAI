@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "StreamSense Studio — OTT Video Intelligence & Editor",
+  title: "StreamSense Desk — Broadcast & OTT Workbench",
   description:
-    "Internal OTT workbench for video shot editing, 9:16 reframing, multilingual subtitles, and search.",
+    "Editorial workbench for OTT subtitles, dubbing, highlight reels, chapters/tags, moment search, and re-upload checks.",
 };
 
 export default function RootLayout({
@@ -13,8 +13,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#090b10] text-slate-100 antialiased">{children}</body>
+    <html lang="en">
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

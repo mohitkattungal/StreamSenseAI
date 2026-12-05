@@ -33,6 +33,7 @@ def track_video(
     conf: float = 0.35,
     iou: float = 0.5,
     imgsz: int = 640,
+    frame_stride: int = 1,
     device: str = "auto",
 ) -> list[TrackPoint]:
     """Run Ultralytics ByteTrack sequentially across ``video_path`` frames."""
@@ -52,6 +53,7 @@ def track_video(
     fps = float(cap.get(cv2.CAP_PROP_FPS)) or 25.0
 
     points: list[TrackPoint] = []
+    stride = max(1, int(frame_stride))
     last_center: dict[int, tuple[float, float, float]] = {}  # track_id -> (t, cx, cy)
     frame_idx = 0
 
@@ -60,6 +62,9 @@ def track_video(
             ok, frame = cap.read()
             if not ok:
                 break
+            if frame_idx % stride != 0:
+                frame_idx += 1
+                continue
             t_sec = round(frame_idx / fps, 4)
             results = model.track(
                 frame,

@@ -85,6 +85,7 @@ def build_dubbed_audio(
     sr: int = 48000,
     duck_db: float = -10.0,
     target_lufs: float = -23.0,
+    voice_override: str | None = None,
     shorten_fn: ShortenFn | None = None,
     synthesize_fn: SynthesizeFn | None = None,
 ) -> tuple[Path, int]:
@@ -103,7 +104,9 @@ def build_dubbed_audio(
     timeline = np.zeros(int(round(final_dur_s * sr)), dtype=np.float32)
 
     synth: SynthesizeFn = synthesize_fn or (
-        lambda txt, path: synthesize_speech(txt, path, lang=target_lang, sr=sr)
+        lambda txt, path: synthesize_speech(
+            txt, path, lang=target_lang, voice=voice_override, sr=sr
+        )
     )
 
     shortened_count = 0
@@ -151,6 +154,7 @@ def dub_video(
     background_wav: str | Path | None = None,
     duck_db: float = -10.0,
     target_lufs: float = -23.0,
+    voice_override: str | None = None,
     shorten_fn: ShortenFn | None = None,
     synthesize_fn: SynthesizeFn | None = None,
 ) -> DubbingResult:
@@ -172,6 +176,7 @@ def dub_video(
         background_wav=background_wav,
         duck_db=duck_db,
         target_lufs=target_lufs,
+        voice_override=voice_override,
         shorten_fn=shorten_fn,
         synthesize_fn=synthesize_fn,
     )

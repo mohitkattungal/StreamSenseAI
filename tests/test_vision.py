@@ -172,7 +172,7 @@ def test_yolo_detect_track_segment_and_onnx_if_weights_present(
     tracking_clip = Path("data/interim/tracking_eval.mp4")
     if tracking_clip.exists():
         short_track = cut(tracking_clip, tmp_path / "track_1s.mp4", 0.0, 0.8, accurate=True)
-        pts = track_video(short_track, weights=ft_pt, imgsz=320, device="cpu")
+        pts = track_video(short_track, weights=ft_pt, imgsz=320, frame_stride=3, device="cpu")
         assert len(pts) > 0
 
     seg_frames = extract_mask_areas(

@@ -19,7 +19,9 @@ from typing import Any
 
 from streamsense.audio.fingerprint import FingerprintIndex
 from streamsense.config import AppConfig, load_config
+from streamsense.io.subtitles import read_subtitles
 from streamsense.pipeline.cache import StageCache, compute_media_signature
+from streamsense.pipeline.review import build_review_items, write_live_preview
 from streamsense.pipeline.stages import (
     PipelineContext,
     run_audio_ai_stage,
@@ -33,6 +35,7 @@ from streamsense.pipeline.stages import (
     run_vlm_stage,
 )
 from streamsense.schemas import (
+    JobPreviewResponse,
     JobStatus,
     PipelineManifest,
     PipelineOptions,
@@ -117,6 +120,63 @@ def _execute_stage(
         gc.collect()
 
 
+def _flush_live_preview(
+    ctx: PipelineContext,
+    logs: list[dict[str, Any]],
+) -> None:
+    sub_preview: dict[str, list[dict[str, Any]]] = {}
+    for lang, p_str in ctx.subtitles.items():
+        p = Path(p_str)
+        if p.exists():
+            try:
+                cues = read_subtitles(p)[:8]
+                sub_preview[lang] = [
+                    {"start_s": c.start_s, "end_s": c.end_s, "text": c.text} for c in cues
+                ]
+            except Exception:
+                continue
+
+    selected_ids = ctx.highlights.selected_shot_ids if ctx.highlights else []
+    chapters = (
+        [{"start_s": sc.start_s, "end_s": sc.end_s, "title": sc.title} for sc in ctx.summary.scenes]
+        if ctx.summary
+        else []
+    )
+    tags: list[dict[str, Any]] = []
+    if ctx.tags:
+        for g in ctx.tags.genres:
+            tags.append({"label": g, "category": "genre", "uncertain": False})
+        for t in ctx.tags.themes:
+            tags.append({"label": t, "category": "theme", "uncertain": False})
+        for a in ctx.tags.content_advisory:
+            if a.lower() != "none":
+                tags.append({"label": a, "category": "advisory", "uncertain": True})
+
+    src_size = ctx.input_path.stat().st_size if ctx.input_path.exists() else 0
+    proxy_p = ctx.output_dir / "interim" / "proxy_480p.mp4"
+    proxy_size = proxy_p.stat().st_size if proxy_p.exists() else src_size
+
+    preview = JobPreviewResponse(
+        job_id=ctx.job_id,
+        video_id=ctx.video_id,
+        duration_s=ctx.media_info.duration_s if ctx.media_info else 0.0,
+        width=ctx.media_info.width if ctx.media_info else None,
+        height=ctx.media_info.height if ctx.media_info else None,
+        input_size_bytes=src_size,
+        proxy_size_bytes=proxy_size,
+        shots=ctx.shots,
+        transcript=ctx.transcript[:12],
+        subtitles_preview=sub_preview,
+        shot_scores=ctx.shot_scores,
+        selected_shot_ids=selected_ids,
+        descriptions=ctx.descriptions,
+        chapters=chapters,
+        tags=tags,
+        logs=list(logs),
+    )
+    write_live_preview(ctx.output_dir, preview)
+
+
 def run_pipeline(
     video_path: str | Path,
     output_dir: str | Path,
@@ -157,6 +217,7 @@ def run_pipeline(
     cache = StageCache(app_cfg.paths.cache_dir, sig) if opts.use_cache else None
     stages: dict[str, StageRecord] = {}
     t_start = time.perf_counter()
+    activity_logs: list[dict[str, Any]] = [{"t_s": 0.0, "msg": "Job started", "highlight": True}]
 
     # Stage 1: Ingest is fatal if it fails.
     ingest_ok = _execute_stage("ingest", run_ingest_stage, ctx, cache, stages, on_stage_update)
@@ -167,16 +228,27 @@ def run_pipeline(
             input_path=str(src),
             output_dir=str(out_dir),
             status=JobStatus.FAILED,
+            tool_used=opts.tool,
             stages=stages,
             total_elapsed_s=round(time.perf_counter() - t_start, 3),
         )
         (out_dir / "manifest.json").write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
         return manifest
 
+    activity_logs.insert(
+        0,
+        {
+            "t_s": round(time.perf_counter() - t_start, 1),
+            "msg": "Working copy and normalized audio ready",
+            "highlight": True,
+        },
+    )
+    _flush_live_preview(ctx, activity_logs)
+
     stage_plan: list[tuple[str, Callable[[PipelineContext], dict[str, Any]], bool]] = [
-        ("shots", run_shots_stage, True),
+        ("shots", run_shots_stage, opts.run_shots),
         ("vision", run_vision_stage, opts.run_vision),
-        ("audio_ai", run_audio_ai_stage, True),
+        ("audio_ai", run_audio_ai_stage, opts.run_audio_ai),
         ("speech", run_speech_stage, opts.run_speech),
         ("vlm", run_vlm_stage, opts.run_vlm),
         ("search", run_search_stage, opts.run_search_index),
@@ -209,6 +281,16 @@ def run_pipeline(
         )
         if not ok:
             failures += 1
+        elif is_enabled:
+            activity_logs.insert(
+                0,
+                {
+                    "t_s": round(time.perf_counter() - t_start, 1),
+                    "msg": f"Completed stage: {st_name}",
+                    "highlight": True,
+                },
+            )
+            _flush_live_preview(ctx, activity_logs)
 
     if cancelled:
         final_status = JobStatus.CANCELLED
@@ -222,6 +304,7 @@ def run_pipeline(
         input_path=str(src),
         output_dir=str(out_dir),
         status=final_status,
+        tool_used=opts.tool,
         media_info=ctx.media_info,
         stages=stages,
         shots=ctx.shots,
@@ -230,6 +313,11 @@ def run_pipeline(
         transcript=ctx.transcript,
         subtitles=ctx.subtitles,
         dubbed_videos=ctx.dubbed_videos,
+        dubbed_audio_paths=ctx.dubbed_audio_paths,
+        burned_video_path=ctx.burned_video_path,
+        chapters_json_path=ctx.chapters_json_path,
+        synopsis_txt_path=ctx.synopsis_txt_path,
+        tags_csv_path=ctx.tags_csv_path,
         summary=ctx.summary,
         tags=ctx.tags,
         highlights=ctx.highlights,
@@ -237,6 +325,9 @@ def run_pipeline(
         duplicate_matches=ctx.duplicate_matches,
         total_elapsed_s=round(time.perf_counter() - t_start, 3),
     )
+    if opts.require_review and not cancelled:
+        manifest = manifest.model_copy(update={"review_items": build_review_items(manifest)})
+    _flush_live_preview(ctx, activity_logs)
     (out_dir / "manifest.json").write_text(manifest.model_dump_json(indent=2), encoding="utf-8")
     log.info(
         "Pipeline job=%s (%s) finished with status=%s in %.2fs",

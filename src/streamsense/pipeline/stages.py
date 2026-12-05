@@ -20,13 +20,16 @@ from streamsense.audio.extract import load_audio
 from streamsense.audio.fingerprint import FingerprintIndex
 from streamsense.audio.loudness import normalize_loudness
 from streamsense.config import REPO_ROOT, AppConfig
-from streamsense.io.ffmpeg_ops import extract_audio, make_proxy
+from streamsense.io.ffmpeg_ops import burn_subtitles, extract_audio, make_proxy
 from streamsense.io.ffprobe import probe_media
+from streamsense.pipeline.review import _write_tags_csv
 from streamsense.schemas import (
     AudioEventSegment,
     DuplicateMatch,
     HighlightReelResult,
+    JobStatus,
     MediaInfo,
+    PipelineManifest,
     PipelineOptions,
     Shot,
     ShotDescription,
@@ -82,14 +85,53 @@ class PipelineContext:
     transcript: list[TranscriptSegment] = field(default_factory=list)
     subtitles: dict[str, str] = field(default_factory=dict)
     dubbed_videos: dict[str, str] = field(default_factory=dict)
+    dubbed_audio_paths: dict[str, str] = field(default_factory=dict)
+    burned_video_path: str | None = None
+    chapters_json_path: str | None = None
+    synopsis_txt_path: str | None = None
+    tags_csv_path: str | None = None
     descriptions: list[ShotDescription] = field(default_factory=list)
     summary: VideoSummaryResult | None = None
     tags: VideoMetadataTags | None = None
     highlights: HighlightReelResult | None = None
+    shot_scores: list[dict[str, Any]] = field(default_factory=list)
     hls_playlist_path: str | None = None
     duplicate_matches: list[DuplicateMatch] = field(default_factory=list)
     vector_store: VectorStore | None = None
     fingerprint_index: FingerprintIndex | None = None
+
+
+def _preset_params(ctx: PipelineContext) -> tuple[str, str, int, int, int]:
+    """Return ``(shot_detector, asr_model, beam_size, yolo_imgsz, frame_stride)``."""
+    preset = getattr(ctx.options, "quality_preset", "balanced")
+    if preset == "fast":
+        return ("histogram", "tiny", 1, 320, 3)
+    if preset == "best":
+        return (ctx.cfg.video.shot_detector, ctx.cfg.speech.asr_model, 5, 640, 1)
+    return ("histogram", "base", 2, 384, 2)
+
+
+def _save_thumbnail(video_path: Path, out_jpg: Path) -> str | None:
+    try:
+        import cv2
+
+        cap = cv2.VideoCapture(str(video_path))
+        if not cap.isOpened():
+            return None
+        try:
+            total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+            if total > 4:
+                cap.set(cv2.CAP_PROP_POS_FRAMES, min(total - 1, max(1, total // 5)))
+            ok, frame = cap.read()
+            if ok and frame is not None:
+                out_jpg.parent.mkdir(parents=True, exist_ok=True)
+                cv2.imwrite(str(out_jpg), frame)
+                return str(out_jpg)
+        finally:
+            cap.release()
+    except Exception:
+        return None
+    return None
 
 
 def run_ingest_stage(ctx: PipelineContext) -> dict[str, Any]:
@@ -111,6 +153,9 @@ def run_ingest_stage(ctx: PipelineContext) -> dict[str, Any]:
         ctx.proxy_path = proxy
     else:
         ctx.proxy_path = ctx.input_path
+
+    if info.video_codec is not None:
+        _save_thumbnail(ctx.proxy_path, ctx.output_dir / "thumbnail.jpg")
 
     artifacts: dict[str, Any] = {
         "duration_s": info.duration_s,
@@ -145,9 +190,10 @@ def run_shots_stage(ctx: PipelineContext) -> dict[str, Any]:
     """Detect shot boundaries and save middle keyframes."""
     src = ctx.proxy_path or ctx.input_path
     kf_dir = ctx.output_dir / "keyframes"
+    shot_detector, _, _, _, _ = _preset_params(ctx)
     shots = detect_shots(
         src,
-        detector=ctx.cfg.video.shot_detector,
+        detector=shot_detector,  # type: ignore[arg-type]
         threshold=ctx.cfg.video.shot_threshold,
         min_shot_len_s=ctx.cfg.video.min_shot_len_s,
         keyframes_dir=kf_dir,
@@ -173,6 +219,7 @@ def run_shots_stage(ctx: PipelineContext) -> dict[str, Any]:
 def run_vision_stage(ctx: PipelineContext) -> dict[str, Any]:
     """Run YOLOv8 + ByteTrack tracking across the analysis video."""
     src = ctx.proxy_path or ctx.input_path
+    _, _, _, yolo_imgsz, frame_stride = _preset_params(ctx)
     ft_path = REPO_ROOT / ctx.cfg.vision.finetuned_weights
     det_path = REPO_ROOT / ctx.cfg.vision.detector_weights
     weights: str | Path = (
@@ -186,9 +233,16 @@ def run_vision_stage(ctx: PipelineContext) -> dict[str, Any]:
         tracker=ctx.cfg.vision.tracker,
         conf=ctx.cfg.vision.conf,
         iou=ctx.cfg.vision.iou,
+        imgsz=yolo_imgsz,
+        frame_stride=frame_stride,
     )
     ctx.tracks = tracks
-    return {"num_tracks": len(tracks), "weights_used": str(weights)}
+    return {
+        "num_tracks": len(tracks),
+        "weights_used": str(weights),
+        "imgsz": yolo_imgsz,
+        "frame_stride": frame_stride,
+    }
 
 
 def run_audio_ai_stage(ctx: PipelineContext) -> dict[str, Any]:
@@ -244,10 +298,12 @@ def run_speech_stage(ctx: PipelineContext) -> dict[str, Any]:
     if wav is None or not wav.exists():
         return {"skipped_reason": "no_audio_stream"}
 
+    _, asr_model, beam_size, _, _ = _preset_params(ctx)
     segments = transcribe_audio(
         wav,
-        model_size=ctx.cfg.speech.asr_model,
+        model_size=asr_model,
         compute_type=ctx.cfg.speech.asr_compute_type,
+        beam_size=beam_size,
         word_timestamps=False,
     )
     turns = diarize_audio(wav, backend="energy_fallback")
@@ -264,18 +320,48 @@ def run_speech_stage(ctx: PipelineContext) -> dict[str, Any]:
         )
         ctx.subtitles[lang] = str(srt_path)
 
+    if (
+        ctx.options.burn_subtitles
+        and ctx.subtitles
+        and ctx.media_info
+        and ctx.media_info.video_codec
+    ):
+        primary_srt = next(iter(ctx.subtitles.values()))
+        if Path(primary_srt).exists():
+            try:
+                burned = burn_subtitles(
+                    ctx.input_path,
+                    primary_srt,
+                    sub_dir / f"{ctx.video_id}_burned.mp4",
+                )
+                ctx.burned_video_path = str(burned)
+            except Exception as exc:
+                log.warning("Burn subtitles skipped/failed: %s", exc)
+
     if ctx.options.run_dubbing and segments:
         dub_dir = ctx.output_dir / "dubbed"
+        male_voices = {
+            "en": "en-IN-PrabhatNeural",
+            "hi": "hi-IN-MadhurNeural",
+            "mr": "mr-IN-ManoharNeural",
+        }
         for lang in ctx.options.dub_target_langs:
             try:
+                translated_segs = translate_segments(segments, lang)
+                voice_override = (
+                    male_voices.get(lang) if ctx.options.voice_gender == "male" else None
+                )
                 res = dub_video(
                     ctx.input_path,
-                    segments,
+                    translated_segs,
                     dub_dir,
                     target_lang=lang,
                     background_wav=ctx.background_wav,
                     target_lufs=ctx.cfg.audio.target_lufs,
+                    voice_override=voice_override,
                 )
+                if res.dubbed_audio_path:
+                    ctx.dubbed_audio_paths[lang] = res.dubbed_audio_path
                 if res.muxed_video_path:
                     ctx.dubbed_videos[lang] = res.muxed_video_path
             except Exception as exc:
@@ -289,6 +375,8 @@ def run_speech_stage(ctx: PipelineContext) -> dict[str, Any]:
         "num_segments": len(segments),
         "subtitles": ctx.subtitles,
         "dubbed_videos": ctx.dubbed_videos,
+        "dubbed_audio_paths": ctx.dubbed_audio_paths,
+        "burned_video_path": ctx.burned_video_path,
     }
 
 
@@ -316,10 +404,47 @@ def run_vlm_stage(ctx: PipelineContext) -> dict[str, Any]:
     )
     ctx.tags = tags
 
+    meta_dir = ctx.output_dir / "metadata"
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    if ctx.options.include_chapters:
+        ch_path = meta_dir / f"{ctx.video_id}_chapters.json"
+        ch_path.write_text(summary.model_dump_json(indent=2), encoding="utf-8")
+        ctx.chapters_json_path = str(ch_path)
+    if ctx.options.include_synopsis:
+        sy_path = meta_dir / f"{ctx.video_id}_synopsis.txt"
+        sy_lines = [
+            f"Title: {ctx.video_id}",
+            "",
+            "English Synopsis:",
+            summary.synopsis_en,
+            "",
+        ]
+        if summary.recap_en:
+            sy_lines.extend(["English Recap:", summary.recap_en, ""])
+        if summary.recap_hi:
+            sy_lines.extend(["Hindi Recap:", summary.recap_hi, ""])
+        sy_path.write_text("\n".join(sy_lines), encoding="utf-8")
+        ctx.synopsis_txt_path = str(sy_path)
+    if ctx.options.include_tags:
+        tg_path = meta_dir / f"{ctx.video_id}_tags.csv"
+        manifest_stub = PipelineManifest(
+            job_id=ctx.job_id,
+            video_id=ctx.video_id,
+            input_path=str(ctx.input_path),
+            output_dir=str(ctx.output_dir),
+            status=JobStatus.DONE,
+            tags=tags,
+        )
+        _write_tags_csv(tg_path, manifest_stub)
+        ctx.tags_csv_path = str(tg_path)
+
     return {
         "num_descriptions": len(descriptions),
         "num_scenes": len(summary.scenes),
         "genres": tags.genres,
+        "chapters_json_path": ctx.chapters_json_path,
+        "synopsis_txt_path": ctx.synopsis_txt_path,
+        "tags_csv_path": ctx.tags_csv_path,
     }
 
 
@@ -408,6 +533,7 @@ def run_highlights_stage(ctx: PipelineContext) -> dict[str, Any]:
     if not ctx.shots:
         return {"skipped_reason": "no_shots"}
 
+    target_dur = ctx.options.target_reel_duration_s or ctx.cfg.highlights.target_duration_s
     scores = score_shots(
         ctx.input_path,
         ctx.shots,
@@ -417,16 +543,26 @@ def run_highlights_stage(ctx: PipelineContext) -> dict[str, Any]:
         audio_events=ctx.audio_events or None,
         vlm_descriptions=ctx.descriptions or None,
         weights=ctx.cfg.highlights.weights,
-        target_duration_s=ctx.cfg.highlights.target_duration_s,
+        target_duration_s=target_dur,
     )
+    ctx.shot_scores = [
+        {
+            "shot_id": sc.shot_id,
+            "start_s": sc.start_s,
+            "end_s": sc.end_s,
+            "total_score": sc.total_score,
+            "selected": sc.selected,
+        }
+        for sc in scores
+    ]
     reel = assemble_highlight_reel(
         ctx.input_path,
         ctx.shots,
         ctx.output_dir / "highlights",
         scores=scores,
         tracks=ctx.tracks or None,
-        make_vertical=True,
-        render_debug=True,
+        make_vertical=ctx.options.make_vertical,
+        render_debug=(ctx.options.tool == "full"),
     )
     ctx.highlights = reel
     return {
